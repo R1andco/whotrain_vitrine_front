@@ -140,7 +140,11 @@
   .wt-home .modele-step ul { margin: 0 24px 24px 56px; padding-left: 0; list-style: disc outside; color: var(--text-2); font-size: 1rem; line-height: 1.65; }
   .wt-home .modele-step li + li { margin-top: 8px; }
   .wt-home .modele-visual { min-width: 0; container-type: inline-size; }
-  .wt-home .modele-frame { padding: 36px 26px 26px; border-radius: var(--radius); background: linear-gradient(135deg, #ffe3f2 0%, #fff0ef 48%, #ffe3c7 100%); }
+  .wt-home .modele-frame {
+    padding: 36px 26px 26px; border-radius: var(--radius);
+    background: linear-gradient(135deg, #ffe3f2 0%, #fff0ef 48%, #ffe3c7 100%);
+    will-change: transform; transform: translate3d(0, 0, 0);
+  }
   .wt-home .modele-visual img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border: 0; border-radius: 16px; box-shadow: none; }
   .wt-home .modele-visual img[hidden] { display: none; }
   .wt-home #modele-entreprises-selectionner, .wt-home #modele-entreprises-contractualiser { aspect-ratio: auto; background: transparent; }
@@ -255,6 +259,7 @@
     .wt-home .btn:hover { transform: none; }
     .wt-home .modele-step p { animation: none; }
     .wt-home .modele-chevron, .wt-home .audience-choice { transition: none; }
+    .wt-home .modele-frame { will-change: auto; transform: none !important; }
   }
 </style>
 
@@ -727,5 +732,42 @@
       });
     });
   });
+
+  // Subtle vertical drift on image frames while scrolling.
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var frames = Array.from(home.querySelectorAll('.modele-visual .modele-frame'));
+    if (!frames.length) return;
+    var pending = false;
+    var maxShift = 24;
+    function update() {
+      pending = false;
+      var vh = window.innerHeight || 1;
+      frames.forEach(function (frame) {
+        if (frame.closest('[hidden]')) {
+          frame.style.transform = '';
+          return;
+        }
+        var rect = frame.getBoundingClientRect();
+        if (rect.bottom < -40 || rect.top > vh + 40) {
+          frame.style.transform = '';
+          return;
+        }
+        var progress = (vh - rect.top) / (vh + rect.height);
+        progress = Math.max(0, Math.min(1, progress));
+        // All frames drift upward while scrolling down.
+        var offset = (0.5 - progress) * maxShift * 2;
+        frame.style.transform = 'translate3d(0, ' + offset.toFixed(2) + 'px, 0)';
+      });
+    }
+    function onScroll() {
+      if (pending) return;
+      pending = true;
+      window.requestAnimationFrame(update);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  })();
 })();
 </script>
