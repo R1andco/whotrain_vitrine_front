@@ -1,5 +1,10 @@
 Sitemap: https://whotrain.com/sitemap.xml
 
+# Découverte agents / IA
+# https://whotrain.com/llms.txt
+# https://whotrain.com/facts.json
+# https://whotrain.com/pour-les-agents
+
 User-agent: *
 Allow: /
 

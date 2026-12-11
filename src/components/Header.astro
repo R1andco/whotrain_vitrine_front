@@ -46,7 +46,7 @@ function sectionCurrent(item: (typeof site.nav)[number]) {
     <details class="wt-menu">
       <summary>Menu</summary>
       <div class="wt-menu-panel">
-        {links.map((item) => <a href={item.href}>{item.label}</a>)}
+        {links.map((item) => <a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a>)}
         <a href={site.app.login}>Connexion</a>
         <a class="wt-cta" href={site.app.register}>Inscription</a>
       </div>

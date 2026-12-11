@@ -1,3 +1,5 @@
+<meta charset="UTF-8">
+<title>Tarifs | Whotrain</title>
 <style>
   :root {
     --white: #ffffff;
@@ -30,43 +32,13 @@
     overflow-x: hidden;
   }
 
-  /* ─── NAV ─── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    background: rgba(245,245,247,0.72);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-inner {
-    max-width: 1100px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 24px; height: 52px;
-  }
-  .nav-logo {
-    font-weight: 700; font-size: 1.25rem; color: var(--rose);
-    letter-spacing: -0.02em; display: flex; align-items: center; gap: 6px;
-  }
-  .nav-logo svg { width: 28px; height: 28px; }
-  .nav-links { display: flex; gap: 28px; }
-  .nav-links a {
-    font-size: 0.82rem; color: var(--text-secondary); text-decoration: none;
-    font-weight: 500; transition: color 0.2s;
-  }
-  .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
-  .nav-cta {
-    background: var(--rose); color: white; border: none;
-    padding: 8px 20px; border-radius: 980px; font-size: 0.82rem;
-    font-weight: 600; cursor: pointer; transition: all 0.25s;
-    font-family: var(--font); text-decoration: none;
-  }
-  .nav-cta:hover { filter: brightness(0.92); transform: scale(1.03); }
-
   /* ─── HERO ─── */
   .hero { padding:70px 24px 20px; text-align: center; }
   .hero h1 {
     font-size: clamp(2.8rem, 6vw, 4.5rem);
     font-weight: 700; letter-spacing: -0.04em; line-height: 1.05;
+    width: min(1160px, calc(100% - 48px)); margin-inline: auto;
+    white-space: nowrap;
     animation: fadeUp 0.6s ease both;
   }
   .hero p {
@@ -107,7 +79,7 @@
   }
 
   /* ─── PANELS ─── */
-  .panels { max-width: 1100px; margin: 0 auto; padding: 48px 24px 40px; }
+  .panels { max-width: 1160px; margin: 0 auto; padding: 48px 24px 40px; }
   .panel { display: none; animation: fadeUp 0.45s ease both; }
   .panel.active { display: block; }
 
@@ -468,24 +440,28 @@
   }
   .footer-cta-btn:hover { background: #333; transform: scale(1.03); }
 
-  /* ─── QUALIOPI BANNER ─── */
-  .qualiopi-banner {
-    max-width: 800px; margin: 0 auto;
-    padding: 0 24px 40px; text-align: center;
+  /* ─── QUALITY (même cadre que accueil) ─── */
+  .quality.wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+  .quality {
+    display: grid; grid-template-columns: 88px 1fr 180px; align-items: center;
+    gap: 28px; padding: 64px 0; border-bottom: 1px solid rgba(0,0,0,0.09);
   }
-  .qualiopi-box {
-    background: var(--white); border-radius: var(--radius);
-    padding: 32px 36px;
-    border: 1px solid var(--border);
-    box-shadow: var(--card-shadow);
+  .quality-logo {
+    width: 88px; height: 88px; background: var(--bg); border-radius: 20px;
+    overflow: hidden; display: grid; place-items: center; padding: 10px;
   }
-  .qualiopi-box h3 {
-    font-size: 1.05rem; font-weight: 700;
-    color: var(--text-primary); margin-bottom: 6px;
+  .quality-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .quality .eyebrow {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em;
+    color: var(--text-secondary); margin-bottom: 6px;
   }
-  .qualiopi-box p {
-    font-size: 0.88rem; color: var(--text-secondary);
-    line-height: 1.55; max-width: 520px; margin: 0 auto;
+  .quality h2 {
+    font-size: 1.35rem; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 10px;
+  }
+  .quality p { font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); }
+  .quality-cert img { width: 164px; max-height: 68px; object-fit: contain; display: block; }
+  .quality-cert p {
+    font-size: 0.625rem; line-height: 1.35; margin-top: 10px; color: var(--text-secondary);
   }
 
   @keyframes fadeUp {
@@ -496,9 +472,17 @@
   @media (max-width: 860px) {
     .card-row { flex-direction: column; align-items: center; }
     .price-card, .deal-card, .pro-card { max-width: 100%; width: 100%; }
-    .nav-links { display: none; }
     .how-steps { flex-direction: column; gap: 24px; }
     .how-steps::before { display: none; }
+  }
+  @media (max-width: 900px) {
+    .hero h1 { white-space: normal; }
+    .quality { grid-template-columns: 70px 1fr; gap: 20px; }
+    .quality-cert { grid-column: 2; max-width: 250px; }
+  }
+  @media (max-width: 720px) {
+    .quality { grid-template-columns: 52px 1fr; padding: 44px 0; align-items: start; }
+    .quality-logo { width: 52px; height: 52px; border-radius: 12px; }
   }
   @media (max-width: 600px) {
     .hero h1 { font-size: 2.4rem; }
@@ -512,7 +496,7 @@
 
 <!-- HERO -->
 <section class="hero">
-  <h1>Tarifs adaptés<br>à votre profil.</h1>
+  <h1>Tarifs adaptés à votre profil.</h1>
   <p>Vous êtes une entreprise, un formateur ou un coach ? Sélectionnez votre profil et découvrez votre tarification.</p>
   <div class="tabs-wrap">
     <div class="tabs" id="tabsContainer">
@@ -528,16 +512,15 @@
 
   <!-- ══ ENTREPRISE ══ -->
   <div class="panel active" id="panel-entreprise">
-    <div class="single-center">
-      <div class="price-card" style="max-width:560px;">
+    <div class="card-row">
+      <div class="price-card">
         <div class="free-pill">✦ Accès gratuit</div>
-        <div class="card-title">Entreprises</div>
+        <div class="card-title">Entreprise</div>
         <div class="card-desc">L'accès à la plateforme est gratuit, quel que soit le nombre de formateurs. Toutes les fonctions sont incluses.</div>
 
         <div class="price-row">
           <span class="price-big rose">0€</span>
         </div>
-        <div class="price-sub">sans abonnement, sans limite de formateurs</div>
 
         <div class="card-divider"></div>
 
@@ -545,13 +528,32 @@
           <li><span class="ic rose">✓</span> <span class="feature-text"><span class="feature-label">Accès complet au catalogue</span><span class="feature-detail">Parcourez tous les profils formateurs</span></span></li>
           <li><span class="ic rose">✓</span> <span class="feature-text"><span class="feature-label">Formateurs illimités</span><span class="feature-detail">Contactez et travaillez avec tous les intervenants</span></span></li>
           <li><span class="ic rose">✓</span> Publication d'annonces et messagerie directe</li>
-          <li><span class="ic rose">✓</span> Gestion admin complète : convention, convocation, émargement, attestation</li>
+          <li><span class="ic rose">✓</span> Gestion administrative complète : convention, convocation, émargement, attestation</li>
           <li><span class="ic rose">✓</span> Signatures électroniques, évaluations et dossier OPCO</li>
           <li><span class="ic rose">✓</span> Tableau de bord et évaluations consolidées</li>
           <li><span class="ic rose">✓</span> Cadre Qualiopi via MC Consulting</li>
         </ul>
 
-        <a href="https://app.whotrain.com/register" target="_blank" rel="noopener" class="card-cta cta-outline">S'inscrire gratuitement</a>
+        <a href="https://app.whotrain.com/register" target="_blank" rel="noopener" class="card-cta cta-rose">S'inscrire gratuitement</a>
+      </div>
+
+      <div class="price-card">
+        <div class="free-pill">✦ Solution sur mesure</div>
+        <div class="card-title">Entreprise · Intégrations</div>
+        <div class="card-desc">Connectez Whotrain à votre SIRH, votre ERP ou vos outils internes. Nous créons une interface sur mesure pour accéder à notre réseau de formateurs et gérer vos missions directement depuis votre système.</div>
+
+        <div class="commission-sub" style="font-size:1.15rem;font-weight:600;color:var(--text-primary);">Tarif : nous contacter</div>
+
+        <div class="card-divider"></div>
+
+        <ul class="features">
+          <li><span class="ic rose">✓</span> <span class="feature-text"><span class="feature-label">Whotrain dans vos outils habituels</span><span class="feature-detail">Accédez à nos formateurs et à vos missions depuis votre environnement de travail.</span></span></li>
+          <li><span class="ic rose">✓</span> <span class="feature-text"><span class="feature-label">Une intégration adaptée à votre entreprise</span><span class="feature-detail">SIRH, ERP ou solution interne : nous construisons la connexion selon vos besoins.</span></span></li>
+          <li><span class="ic rose">✓</span> <span class="feature-text"><span class="feature-label">Une interface sur mesure</span><span class="feature-detail">Retrouvez les fonctionnalités utiles à vos équipes, au bon endroit.</span></span></li>
+          <li><span class="ic rose">✓</span> <span class="feature-text"><span class="feature-label">Un accompagnement à chaque étape</span><span class="feature-detail">Du cadrage de votre besoin à la mise en place de l’intégration.</span></span></li>
+        </ul>
+
+        <a href="mailto:contact@whotrain.com" class="card-cta cta-outline">Parlons de votre projet</a>
       </div>
     </div>
 
@@ -587,7 +589,7 @@
   <div class="panel" id="panel-formateur">
     <div class="card-row">
       <div class="price-card">
-        <div class="card-eyebrow orange">Apport d'affaire + admin</div>
+        <div class="card-eyebrow orange">Apport d'affaire + administratif + Qualiopi</div>
         <div class="formateur-title">Vous trouvez des missions<br>sur Whotrain</div>
         <div class="formateur-sub">Consultez les annonces et décrochez des missions<br>Aucun abonnement</div>
 
@@ -659,11 +661,19 @@
 
 </div>
 
-<!-- QUALIOPI BANNER -->
-<section class="qualiopi-banner">
-  <div class="qualiopi-box">
-    <h3>✦ Cadre Qualiopi certifié</h3>
-    <p>Les conventions de formation sont signées avec MC Consulting, organisme certifié Qualiopi. Vos formations sont éligibles aux financements OPCO, sans démarche supplémentaire.</p>
+<!-- QUALITY (même cadre que accueil) -->
+<section class="quality wrap">
+  <div class="quality-logo">
+    <img src="/images/brand/logo-mc-consulting-30-2024-b-cfiYeahTYFRfjXjk.png" alt="MC Consulting" width="88" height="88">
+  </div>
+  <div>
+    <p class="eyebrow">MC Consulting</p>
+    <h2>Organisme de formation partenaire certifié Qualiopi</h2>
+    <p>Les conventions de formation sont portées par MC Consulting, organisme certifié Qualiopi. Ce cadre garantit la conformité réglementaire et l'éligibilité de vos formations aux financements OPCO.</p>
+  </div>
+  <div class="quality-cert">
+    <img src="/images/brand/logoqualiopi-300dpi-avec-marianne-C7baajo32JwE586o.png" alt="Qualiopi — processus certifié" width="164" height="68">
+    <p>La certification qualité a été délivrée au titre de la catégorie d'action suivante : Actions de formation</p>
   </div>
 </section>
 
@@ -689,7 +699,7 @@
   </div>
   <div class="faq-item">
     <div class="faq-q">Quels documents administratifs sont générés ?<span class="arrow">▼</span></div>
-    <div class="faq-a"><p>Convention de formation, convocations, feuilles de présence électroniques, attestations individuelles de formation, ainsi que l'ensemble des questionnaires d'évaluation via l'Evolution Center.</p></div>
+    <div class="faq-a"><p>Convention de formation, convocations, feuilles de présence électroniques, attestations individuelles de formation, ainsi que l'ensemble des questionnaires d'évaluation via l'Evalution Center.</p></div>
   </div>
 </section>
 

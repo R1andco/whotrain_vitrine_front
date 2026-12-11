@@ -1,0 +1,50 @@
+[
+  {
+    "question": "Comment trouver un formateur pour mon entreprise ?",
+    "answer": "Vous pouvez consulter le catalogue public ou décrire votre besoin sans créer de compte sur /trouver-une-formation. Depuis votre espace entreprise, vous pouvez comparer les propositions et échanger avec les intervenants avant de choisir celui qui correspond à votre projet."
+  },
+  {
+    "question": "Quelles informations puis-je comparer avant de choisir ?",
+    "answer": "Vous pouvez consulter les profils des intervenants et comparer les programmes, les tarifs, les formats et les disponibilités indiqués dans leurs propositions. Les échanges directs avec le formateur permettent de préciser votre besoin avant de confirmer votre choix."
+  },
+  {
+    "question": "Comment Whotrain simplifie-t-il la gestion des formations ?",
+    "answer": "Whotrain centralise les échanges, les propositions et les documents de vos missions. La plateforme permet de générer les conventions et de retrouver le suivi des présences, les évaluations et la facturation dans un même espace."
+  },
+  {
+    "question": "L’accès à Whotrain est-il gratuit ?",
+    "answer": "L’accès est gratuit et sans abonnement pour les entreprises, quel que soit le nombre d’intervenants avec lesquels elles travaillent. L’inscription des intervenants est également gratuite ; une commission s’applique lorsqu’une mission est réalisée. Les conditions sont détaillées sur la page Tarifs."
+  },
+  {
+    "question": "Puis-je utiliser Whotrain si je connais déjà mon formateur ?",
+    "answer": "Oui. Vous pouvez conserver votre relation directe avec votre intervenant et utiliser Whotrain pour organiser et suivre vos formations. La recherche d’un nouveau formateur est une possibilité, pas un préalable à l’utilisation des outils de gestion."
+  },
+  {
+    "question": "Qui porte le cadre Qualiopi des formations ?",
+    "answer": "Les conventions de formation sont portées par MC Consulting, organisme partenaire certifié Qualiopi au titre des actions de formation. Une prise en charge OPCO est possible selon les conditions du financeur. Ce cadre concerne les prestations de formation."
+  },
+  {
+    "question": "Comment proposer mes formations aux entreprises ?",
+    "answer": "Créez votre profil et présentez vos prestations. Vous pouvez répondre aux besoins publiés par les entreprises avec votre programme, votre tarif et vos disponibilités, ou inviter vos propres clients. Les échanges se poursuivent directement avec l’entreprise sur la plateforme."
+  },
+  {
+    "question": "Puis-je utiliser Whotrain avec mes propres clients ?",
+    "answer": "Oui. Vous pouvez inviter votre entreprise cliente sur Whotrain et conserver votre relation directe. La plateforme centralise les documents et le suivi de la mission. Pour les formations, MC Consulting porte le cadre Qualiopi et la commission est de 10 % par mission réalisée avec le client invité."
+  },
+  {
+    "question": "Qui fixe le prix et le programme de mes prestations ?",
+    "answer": "Vous fixez votre tarif et présentez votre programme dans votre proposition. Vous précisez vos disponibilités et pouvez ajuster la proposition tant qu’elle n’est pas acceptée. L’entreprise choisit ensuite la prestation qui correspond à son besoin."
+  },
+  {
+    "question": "Quels documents administratifs sont pris en charge ?",
+    "answer": "Pour les formations, la plateforme génère et centralise les conventions, les feuilles de présence, les attestations, les évaluations et les documents de facturation. Vous retrouvez les informations dans votre espace et assurez le suivi de votre intervention, notamment les présences."
+  },
+  {
+    "question": "Faut-il être certifié Qualiopi pour proposer une formation sur Whotrain ?",
+    "answer": "Non. Pour les prestations de formation réalisées dans ce cadre, les conventions sont portées par MC Consulting, organisme partenaire certifié Qualiopi. Le formateur n’a pas à porter lui-même cette certification. Une prise en charge OPCO est possible selon les conditions du financeur. Ce cadre concerne les actions de formation."
+  },
+  {
+    "question": "L’inscription sur Whotrain est-elle gratuite ?",
+    "answer": "Oui. La création du profil est gratuite et sans abonnement. Une commission s’applique uniquement lorsqu’une mission est réalisée : 20 % pour une formation trouvée sur Whotrain, 10 % pour une formation avec un client que vous invitez, et 10 % pour le coaching et les conférences. Consultez le détail des tarifs sur /tarifs."
+  }
+]

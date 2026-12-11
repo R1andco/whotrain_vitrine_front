@@ -1,865 +1,522 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sociétés de portage et coopératives | Whotrain</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap');
-
-  #whotrain-portage {
-    --white: #ffffff;
-    --bg: #f5f5f7;
-    --text: #1d1d1f;
-    --text-2: #6e6e73;
-    --text-3: #86868b;
-    --rose: #FE36AA;
-    --rose-mid: rgba(254,54,170,0.12);
-    --orange: #FD7F08;
-    --orange-soft: rgba(253,127,8,0.06);
-    --orange-mid: rgba(253,127,8,0.12);
-    --green: #34c759;
-    --purple: #5856d6;
-    --purple-mid: rgba(88,86,214,0.12);
-    --divider: rgba(0,0,0,0.06);
+  .wt-structure {
+    --white: #ffffff; --bg: #f5f5f7; --text: #1d1d1f; --text-2: #6e6e73;
+    --rose: #FE36AA; --orange: #FD7F08; --line: rgba(0,0,0,0.09);
     --font: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--white);
-    color: var(--text);
-    font-family: var(--font);
-    overflow-x: hidden;
+    --radius: 28px;
+    font-family: var(--font); color: var(--text); background: var(--white);
     -webkit-font-smoothing: antialiased;
   }
-
-  #whotrain-portage,
-  #whotrain-portage * {
-    box-sizing: border-box;
+  .wt-structure * { box-sizing: border-box; }
+  .wt-structure h1, .wt-structure h2, .wt-structure h3, .wt-structure p { margin: 0; }
+  .wt-structure a { color: inherit; text-decoration: none; }
+  .wt-structure img { max-width: 100%; display: block; }
+  .wt-structure .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+  .wt-structure .gradient {
+    background: linear-gradient(110deg, var(--rose) 8%, var(--orange) 96%);
+    background-clip: text; -webkit-background-clip: text; color: transparent;
   }
-
-  #whotrain-portage h1,
-  #whotrain-portage h2,
-  #whotrain-portage h3,
-  #whotrain-portage h4,
-  #whotrain-portage p {
-    margin: 0;
+  .wt-structure .eyebrow { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.02em; color: var(--text-2); }
+  .wt-structure .btn {
+    min-height: 52px; padding: 14px 25px; display: inline-flex; align-items: center; justify-content: center;
+    border: 1.5px solid transparent; border-radius: 980px;
+    font-family: var(--font); font-size: 0.95rem; font-weight: 700; line-height: 1.35; text-align: center;
+    transition: transform .2s, box-shadow .2s, background .2s, border-color .2s;
   }
-
-  #whotrain-portage a {
-    color: inherit;
+  .wt-structure .btn:hover { transform: translateY(-2px); }
+  .wt-structure .btn-rose { background: var(--rose); color: var(--white); }
+  .wt-structure .btn-rose:hover { box-shadow: 0 6px 24px rgba(254,54,170,0.22); }
+  .wt-structure .btn-line { background: var(--white); color: var(--text); border-color: rgba(0,0,0,0.14); }
+  .wt-structure .btn-line:hover { background: #eeeef0; }
+  .wt-structure a:focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; }
+  .wt-structure .actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; }
+  .wt-structure .hero { padding: 72px 24px 48px; text-align: center; }
+  .wt-structure .hero-inner { max-width: 900px; margin: 0 auto; }
+  .wt-structure .hero .eyebrow { margin-bottom: 18px; }
+  .wt-structure .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 700;
+    letter-spacing: -0.045em; line-height: 1.05; margin-bottom: 20px;
   }
-
-  #whotrain-portage .wt-section {
-    background: var(--white);
-    padding: 80px 24px;
-    position: relative;
+  .wt-structure .lead { font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.6; color: var(--text-2); max-width: 640px; margin: 0 auto; }
+  .wt-structure .hero .actions { margin-top: 28px; }
+  .wt-structure .hero .reassurance { margin-top: 22px; font-size: 0.875rem; line-height: 1.6; color: var(--text-2); }
+  .wt-structure .section, .wt-structure .soft { padding: 72px 0; }
+  .wt-structure .soft { background: var(--bg); }
+  .wt-structure .section-heading { max-width: 720px; margin: 0 auto 40px; text-align: center; }
+  .wt-structure .section-heading h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.15; }
+  .wt-structure .section-heading p { font-size: 1.05rem; color: var(--text-2); margin-top: 14px; line-height: 1.55; }
+  .wt-structure .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .wt-structure .feature { padding: 32px; border-radius: var(--radius); background: var(--white); }
+  .wt-structure .feature-icon { width: 48px; height: 48px; border-radius: 16px; background: var(--bg); margin-bottom: 22px; display: grid; place-items: center; }
+  .wt-structure .feature-icon svg, .wt-structure .step-icon svg { width: 24px; height: 24px; }
+  .wt-structure h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; margin-bottom: 12px; }
+  .wt-structure .feature p { font-size: 1rem; line-height: 1.6; color: var(--text-2); }
+  .wt-structure .uses-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 480px)); justify-content: center; gap: 24px; }
+  .wt-structure .use-card { padding: 36px; border-radius: var(--radius); background: var(--bg); }
+  .wt-structure .use-card.client { background: linear-gradient(150deg, #fff6ed, #ffeddb); }
+  .wt-structure .use-card .eyebrow { margin-bottom: 24px; }
+  .wt-structure .use-card h3 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); letter-spacing: -0.035em; }
+  .wt-structure .use-card > p:not(.eyebrow) { font-size: 1rem; line-height: 1.6; color: var(--text-2); }
+  .wt-structure .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .wt-structure .step { padding: 8px 0; }
+  .wt-structure .step + .step { border-left: 1px solid var(--line); padding-left: 24px; }
+  .wt-structure .step-icon { display: grid; place-items: center; width: 52px; height: 52px; background: var(--bg); border-radius: 50%; margin-bottom: 22px; }
+  .wt-structure .step p { font-size: 1rem; line-height: 1.6; color: var(--text-2); }
+  .wt-structure .journey { padding-top: 0; }
+  .wt-structure .quality { padding: 64px 0; }
+  .wt-structure .quality-inner { display: grid; grid-template-columns: 88px 1fr 180px; align-items: center; gap: 28px; }
+  .wt-structure .quality-logo { width: 88px; height: 88px; background: var(--bg); border-radius: 20px; display: grid; place-items: center; padding: 10px; }
+  .wt-structure .quality-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .wt-structure .quality .eyebrow { margin-bottom: 8px; }
+  .wt-structure .quality h2 { font-size: clamp(1.5rem, 2.5vw, 1.9rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.2; margin-bottom: 14px; }
+  .wt-structure .quality p { font-size: 1rem; line-height: 1.6; color: var(--text-2); }
+  .wt-structure .quality .quality-note { margin-top: 10px; }
+  .wt-structure .quality-cert img { width: 164px; height: auto; object-fit: contain; }
+  .wt-structure .quality-cert p { font-size: 0.75rem; line-height: 1.4; margin-top: 12px; }
+  .wt-structure .quality-cert a { display: inline-block; margin-top: 12px; font-size: 0.875rem; text-decoration: underline; text-underline-offset: 3px; }
+  .wt-structure .pricing { padding-top: 12px; }
+  .wt-structure .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .wt-structure .price-card { padding: 32px; border-radius: var(--radius); background: var(--bg); }
+  .wt-structure .price-card h3 { font-size: 1rem; min-height: 2.6em; margin-bottom: 20px; }
+  .wt-structure .price-card strong { display: block; font-size: clamp(2.8rem, 5vw, 3.6rem); letter-spacing: -0.055em; line-height: 1; margin-bottom: 16px; color: var(--orange); }
+  .wt-structure .price-card p { font-size: 1rem; line-height: 1.55; color: var(--text-2); }
+  .wt-structure .pricing .actions { margin-top: 28px; }
+  .wt-structure .close { background: var(--bg); text-align: center; padding: 72px 32px; margin: 0 24px 48px; border-radius: var(--radius); }
+  .wt-structure .close .eyebrow { margin-bottom: 18px; }
+  .wt-structure .close h2 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 16px; }
+  .wt-structure .close > p:not(.eyebrow) { color: var(--text-2); font-size: 1.1rem; line-height: 1.6; margin: 0 auto 28px; max-width: 560px; }
+  @media (max-width: 900px) {
+    .wt-structure .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wt-structure .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wt-structure .step + .step { border-left: 0; padding-left: 0; }
+    .wt-structure .quality-inner { grid-template-columns: 70px 1fr; gap: 20px; }
+    .wt-structure .quality-logo { width: 70px; height: 70px; }
+    .wt-structure .quality-cert { grid-column: 2; max-width: 250px; }
   }
-
-  #whotrain-portage .wt-section + .wt-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(100% - 48px, 1000px);
-    height: 1px;
-    background: var(--divider);
+  @media (max-width: 720px) {
+    .wt-structure .wrap { width: calc(100% - 40px); }
+    .wt-structure .hero { padding: 48px 20px 36px; }
+    .wt-structure .hero h1 br { display: none; }
+    .wt-structure .hero h1 .gradient { display: block; margin-top: 6px; }
+    .wt-structure .section, .wt-structure .soft { padding: 48px 0; }
+    .wt-structure .section-heading { margin-bottom: 28px; }
+    .wt-structure .feature-grid, .wt-structure .uses-grid, .wt-structure .steps, .wt-structure .pricing-grid { grid-template-columns: minmax(0, 1fr); }
+    .wt-structure .uses-grid { max-width: 480px; margin-inline: auto; }
+    .wt-structure .feature, .wt-structure .use-card, .wt-structure .price-card { padding: 28px; }
+    .wt-structure .journey { padding-top: 0; }
+    .wt-structure .step + .step { border-top: 1px solid var(--line); padding-top: 24px; }
+    .wt-structure .quality { padding: 48px 0; }
+    .wt-structure .quality-inner { grid-template-columns: 52px minmax(0, 1fr); align-items: start; }
+    .wt-structure .quality-logo { width: 52px; height: 52px; border-radius: 12px; }
+    .wt-structure .pricing { padding-top: 0; }
+    .wt-structure .close { margin: 0 12px 32px; padding: 52px 24px; border-radius: 24px; }
   }
-
-  #whotrain-portage .wt-section-inner {
-    max-width: 1000px;
+  @media (prefers-reduced-motion: reduce) { .wt-structure .btn { transition: none; } .wt-structure .btn:hover { transform: none; } }
+  #whotrain-portage .wt-preinsc {
+    max-width: 480px;
     margin: 0 auto;
-  }
-
-  #whotrain-portage .wt-section-header {
-    margin-bottom: 56px;
-    text-align: center;
-  }
-
-  #whotrain-portage .wt-section-header h2 {
-    margin-bottom: 12px;
-    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-    font-weight: 700;
-    letter-spacing: -0.035em;
-  }
-
-  #whotrain-portage .wt-section-header p {
-    max-width: 580px;
-    margin: 0 auto;
-    color: var(--text-2);
-    font-size: 1.05rem;
-    line-height: 1.5;
-  }
-
-  #whotrain-portage .wt-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 15px 32px;
-    border: 0;
-    border-radius: 980px;
-    background: var(--orange);
-    color: var(--white);
-    cursor: pointer;
-    font-family: var(--font);
-    font-size: 0.95rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: filter 0.25s, transform 0.25s;
-    white-space: nowrap;
-  }
-
-  #whotrain-portage .wt-btn:hover {
-    filter: brightness(0.92);
-    transform: scale(1.03);
-  }
-
-  #whotrain-portage .wt-hero {
-    padding: 40px 24px 80px;
-    background: var(--bg);
-    text-align: center;
-  }
-
-  #whotrain-portage .wt-hero-inner {
-    max-width: 820px;
-    margin: 0 auto;
-  }
-
-  #whotrain-portage .wt-hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 20px;
-    padding: 6px 16px;
-    border-radius: 980px;
-    background: var(--orange-soft);
-    color: var(--orange);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  #whotrain-portage .wt-hero h1 {
-    margin-bottom: 16px;
-    color: var(--text);
-    font-size: clamp(2.35rem, 5.5vw, 3.8rem);
-    font-weight: 700;
-    letter-spacing: -0.045em;
-    line-height: 1.08;
-  }
-
-  #whotrain-portage .wt-gradient {
-    background: linear-gradient(135deg, var(--orange), var(--rose));
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  #whotrain-portage .wt-hero-sub {
-    max-width: 650px;
-    margin: 0 auto 36px;
-    color: var(--text-2);
-    font-size: clamp(1.05rem, 2vw, 1.25rem);
-    line-height: 1.55;
-  }
-
-  #whotrain-portage .wt-hero-proof {
-    margin-top: 32px;
-    color: var(--text-3);
-    font-size: 0.82rem;
-  }
-
-  #whotrain-portage .wt-card-grid-3,
-  #whotrain-portage .wt-pricing-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-
-  #whotrain-portage .wt-feature-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-  }
-
-  #whotrain-portage .wt-card,
-  #whotrain-portage .wt-change-card,
-  #whotrain-portage .wt-pricing-card {
-    border: 1px solid var(--divider);
-    border-radius: 20px;
-    background: var(--white);
-    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
-  }
-
-  #whotrain-portage .wt-card:hover,
-  #whotrain-portage .wt-change-card:hover,
-  #whotrain-portage .wt-pricing-card:hover {
-    border-color: rgba(0,0,0,0.1);
-    box-shadow: 0 8px 40px rgba(0,0,0,0.04);
-    transform: translateY(-3px);
-  }
-
-  #whotrain-portage .wt-card {
-    padding: 32px 26px;
-  }
-
-  #whotrain-portage .wt-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    margin-bottom: 14px;
-    border-radius: 14px;
-    font-size: 1.2rem;
-  }
-
-  #whotrain-portage .wt-card:nth-child(1) .wt-icon {
-    background: var(--orange-mid);
-  }
-
-  #whotrain-portage .wt-card:nth-child(2) .wt-icon {
-    background: var(--rose-mid);
-  }
-
-  #whotrain-portage .wt-card:nth-child(3) .wt-icon {
-    background: var(--purple-mid);
-  }
-
-  #whotrain-portage .wt-eyebrow {
-    margin-bottom: 10px;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  #whotrain-portage .wt-card:nth-child(1) .wt-eyebrow {
-    color: var(--orange);
-  }
-
-  #whotrain-portage .wt-card:nth-child(2) .wt-eyebrow {
-    color: var(--rose);
-  }
-
-  #whotrain-portage .wt-card:nth-child(3) .wt-eyebrow {
-    color: var(--purple);
-  }
-
-  #whotrain-portage .wt-card h4 {
-    margin-bottom: 8px;
-    font-size: 1.05rem;
-    font-weight: 700;
-  }
-
-  #whotrain-portage .wt-card p {
-    color: var(--text-2);
-    font-size: 0.85rem;
-    line-height: 1.55;
-  }
-
-  #whotrain-portage .wt-value {
-    max-width: 760px;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  #whotrain-portage .wt-value h2 {
-    margin-bottom: 16px;
-    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-    font-weight: 700;
-    letter-spacing: -0.035em;
-  }
-
-  #whotrain-portage .wt-value em {
-    padding-right: 0.15em;
-    background: linear-gradient(135deg, var(--orange), var(--rose));
-    background-clip: text;
-    font-style: italic;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  #whotrain-portage .wt-value p {
-    max-width: 590px;
-    margin: 0 auto;
-    color: var(--text-2);
-    font-size: 1.05rem;
-    line-height: 1.6;
-  }
-
-  #whotrain-portage .wt-change-card {
-    padding: 32px 28px;
-    text-align: center;
-  }
-
-  #whotrain-portage .wt-change-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 52px;
-    height: 52px;
-    margin: 0 auto 16px;
-    border-radius: 16px;
-    background: var(--orange-soft);
-    font-size: 1.4rem;
-  }
-
-  #whotrain-portage .wt-change-card h3 {
-    margin-bottom: 8px;
-    font-size: 1.1rem;
-    font-weight: 700;
-  }
-
-  #whotrain-portage .wt-change-card p {
-    color: var(--text-2);
-    font-size: 0.88rem;
-    line-height: 1.55;
-  }
-
-  #whotrain-portage .wt-feature-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 26px 24px;
-    border: 1px solid var(--divider);
-    border-radius: 16px;
-    background: var(--white);
-  }
-
-  #whotrain-portage .wt-feature-icon {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    background: var(--orange-soft);
-    font-size: 0.82rem;
-    font-weight: 700;
-  }
-
-  #whotrain-portage .wt-feature-card h4 {
-    margin-bottom: 3px;
-    font-size: 0.92rem;
-    font-weight: 600;
-  }
-
-  #whotrain-portage .wt-feature-card p {
-    color: var(--text-2);
-    font-size: 0.82rem;
-    line-height: 1.5;
-  }
-
-  #whotrain-portage .wt-callout {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 36px 40px;
-    border: 1px solid rgba(253,127,8,0.12);
-    border-radius: 20px;
-    background: var(--orange-soft);
-  }
-
-  #whotrain-portage .wt-callout-eyebrow {
-    display: inline-flex;
-    margin-bottom: 14px;
-    color: var(--orange);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  #whotrain-portage .wt-callout h3 {
-    margin-bottom: 10px;
-    font-size: 1.2rem;
-    font-weight: 700;
-  }
-
-  #whotrain-portage .wt-callout p {
-    color: var(--text-2);
-    font-size: 0.92rem;
-    line-height: 1.55;
-  }
-
-  #whotrain-portage .wt-table-wrap {
-    overflow-x: auto;
-  }
-
-  #whotrain-portage .wt-compare-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    font-size: 0.88rem;
-  }
-
-  #whotrain-portage .wt-compare-table th {
-    padding: 16px 20px;
-    border-bottom: 2px solid var(--divider);
-    color: var(--text-3);
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
     text-align: left;
-    text-transform: uppercase;
   }
-
-  #whotrain-portage .wt-compare-table th:nth-child(3) {
-    border-radius: 14px 14px 0 0;
-    background: var(--orange-soft);
-    color: var(--orange);
-  }
-
-  #whotrain-portage .wt-compare-table td {
-    padding: 14px 20px;
-    border-bottom: 1px solid var(--divider);
-    vertical-align: top;
-  }
-
-  #whotrain-portage .wt-compare-table td:first-child {
-    font-weight: 500;
-  }
-
-  #whotrain-portage .wt-compare-table td:nth-child(2) {
-    color: var(--text-2);
-  }
-
-  #whotrain-portage .wt-compare-table td:nth-child(3) {
-    background: var(--orange-soft);
-    font-weight: 500;
-  }
-
-  #whotrain-portage .wt-compare-table tr:last-child td {
-    border-bottom: 0;
-  }
-
-  #whotrain-portage .wt-compare-table tr:last-child td:nth-child(3) {
-    border-radius: 0 0 14px 14px;
-  }
-
-  #whotrain-portage .wt-check {
-    color: var(--green);
-    font-weight: 700;
-  }
-
-  #whotrain-portage .wt-steps {
-    display: flex;
-    flex-direction: column;
-    max-width: 720px;
-    margin: 0 auto;
-  }
-
-  #whotrain-portage .wt-step {
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-    position: relative;
-    padding-bottom: 36px;
-  }
-
-  #whotrain-portage .wt-step:last-child {
-    padding-bottom: 0;
-  }
-
-  #whotrain-portage .wt-step-line {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    position: relative;
-    width: 44px;
-  }
-
-  #whotrain-portage .wt-step-dot {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    z-index: 2;
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
-    font-size: 1rem;
-    font-weight: 700;
-  }
-
-  #whotrain-portage .wt-step:nth-child(1) .wt-step-dot,
-  #whotrain-portage .wt-step:nth-child(5) .wt-step-dot {
-    background: var(--orange-mid);
-    color: var(--orange);
-  }
-
-  #whotrain-portage .wt-step:nth-child(2) .wt-step-dot,
-  #whotrain-portage .wt-step:nth-child(6) .wt-step-dot {
-    background: var(--rose-mid);
-    color: var(--rose);
-  }
-
-  #whotrain-portage .wt-step:nth-child(3) .wt-step-dot {
-    background: rgba(52,199,89,0.12);
-    color: var(--green);
-  }
-
-  #whotrain-portage .wt-step:nth-child(4) .wt-step-dot {
-    background: var(--purple-mid);
-    color: var(--purple);
-  }
-
-  #whotrain-portage .wt-step-line::after {
-    content: '';
-    position: absolute;
-    top: 44px;
-    left: 50%;
-    width: 2px;
-    height: calc(100% - 44px);
-    transform: translateX(-50%);
-    background: var(--divider);
-  }
-
-  #whotrain-portage .wt-step:last-child .wt-step-line::after {
-    display: none;
-  }
-
-  #whotrain-portage .wt-step-content {
-    padding-top: 8px;
-  }
-
-  #whotrain-portage .wt-step-content h4 {
-    margin-bottom: 4px;
-    font-size: 1rem;
-    font-weight: 700;
-  }
-
-  #whotrain-portage .wt-step-content p {
-    color: var(--text-2);
-    font-size: 0.88rem;
-    line-height: 1.55;
-  }
-
-  #whotrain-portage .wt-pricing-card {
-    display: flex;
-    flex-direction: column;
-    padding: 32px 28px;
-    text-align: center;
-  }
-
-  #whotrain-portage .wt-pricing-profile {
-    margin-bottom: 12px;
-    color: var(--orange);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  #whotrain-portage .wt-pricing-value {
-    margin-bottom: 4px;
-    font-size: 2.8rem;
-    font-weight: 700;
-    letter-spacing: -0.04em;
-  }
-
-  #whotrain-portage .wt-pricing-desc {
-    color: var(--text-3);
-    font-size: 0.82rem;
-    line-height: 1.4;
-  }
-
-  #whotrain-portage .wt-faq-list {
+  #whotrain-portage .wt-preinsc-row {
     display: grid;
-    max-width: 820px;
-    margin: 0 auto;
+    grid-template-columns: 1fr 1fr;
     gap: 12px;
   }
-
-  #whotrain-portage .wt-faq-item {
-    padding: 22px 24px;
-    border: 1px solid var(--divider);
-    border-radius: 16px;
-    background: var(--white);
-  }
-
-  #whotrain-portage .wt-faq-item h4 {
-    margin-bottom: 8px;
-    font-size: 0.98rem;
-    font-weight: 700;
-  }
-
-  #whotrain-portage .wt-faq-item p {
+  #whotrain-portage .wt-preinsc-field { margin-bottom: 12px; }
+  #whotrain-portage .wt-preinsc-field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
     color: var(--text-2);
+    margin-bottom: 6px;
+  }
+  #whotrain-portage .wt-preinsc-field input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1.5px solid rgba(0,0,0,0.12);
+    border-radius: 14px;
+    background: var(--white);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  #whotrain-portage .wt-preinsc-field input:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 3px rgba(254,54,170,0.12);
+  }
+  #whotrain-portage .wt-preinsc-field input.err {
+    border-color: #d70015;
+    box-shadow: 0 0 0 3px rgba(215,0,21,0.08);
+  }
+  #whotrain-portage .wt-preinsc-err {
+    display: none;
+    font-size: 0.78rem;
+    color: #d70015;
+    margin-top: 5px;
+  }
+  #whotrain-portage .wt-preinsc-err.on { display: block; }
+  #whotrain-portage .wt-preinsc .wt-btn {
+    width: 100%;
+    margin-top: 8px;
+    justify-content: center;
+  }
+  #whotrain-portage .wt-preinsc .wt-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+  }
+  #whotrain-portage .wt-preinsc-honey {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    height: 0;
+    width: 0;
+  }
+  #whotrain-portage .wt-preinsc-success {
+    display: none;
+    text-align: center;
+    padding: 28px 12px;
+  }
+  #whotrain-portage .wt-preinsc-success.on { display: block; }
+  #whotrain-portage .wt-preinsc-success p {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--text);
+  }
+  #whotrain-portage .wt-preinsc-form.is-off { display: none; }
+  #whotrain-portage .wt-preinsc-global-err {
+    display: none;
+    text-align: center;
     font-size: 0.88rem;
-    line-height: 1.55;
+    color: #d70015;
+    margin-top: 12px;
   }
+  #whotrain-portage .wt-preinsc-global-err.on { display: block; }
 
-  @media (max-width: 768px) {
-    #whotrain-portage .wt-section {
-      padding: 64px 20px;
-    }
 
-    #whotrain-portage .wt-hero {
-      padding: 34px 20px 70px;
-    }
-
-    #whotrain-portage .wt-card-grid-3,
-    #whotrain-portage .wt-pricing-grid {
-      grid-template-columns: 1fr;
-      max-width: 420px;
-      margin: 0 auto;
-    }
-
-    #whotrain-portage .wt-feature-grid {
-      grid-template-columns: 1fr;
-    }
-
-    #whotrain-portage .wt-callout {
-      padding: 32px 28px;
-    }
-
-    #whotrain-portage .wt-compare-table {
-      font-size: 0.8rem;
-    }
-
-    #whotrain-portage .wt-compare-table th,
-    #whotrain-portage .wt-compare-table td {
-      padding: 10px 12px;
-    }
-
-    #whotrain-portage .wt-btn {
-      width: 100%;
-      max-width: 330px;
-      white-space: normal;
-      text-align: center;
-      line-height: 1.25;
-    }
-  }
+  .wt-structure .card-list { margin: 22px 0 0; padding: 0; list-style: none; }
+  .wt-structure .card-list li { padding-left: 22px; position: relative; font-size: 1rem; line-height: 1.6; color: var(--text-2); }
+  .wt-structure .card-list li + li { margin-top: 12px; }
+  .wt-structure .card-list li::before { content: '✓'; position: absolute; left: 0; color: var(--text); }
+  .wt-structure .channels .use-card { background: var(--white); }
+  .wt-structure .roles-grid .feature { border: 1px solid var(--line); }
+  .wt-structure .roles-grid .feature:nth-child(2) { background: #fdf3f9; border-color: #f1dce8; }
+  .wt-structure .roles-grid .feature:nth-child(3) { background: #fff6ed; border-color: #f3e1cf; }
+  .wt-structure .roles-grid .feature:nth-child(2) .eyebrow { color: #a82b70; }
+  .wt-structure .roles-grid .feature:nth-child(3) .eyebrow { color: #97501d; }
+  .wt-structure .roles-grid .eyebrow { margin-bottom: 18px; }
+  .wt-structure .roles-grid h3 { font-size: 1.4rem; letter-spacing: -.03em; }
+  .wt-structure .roles-grid .role-label { margin-top: 16px; font-size: .875rem; font-weight: 700; color: var(--text); }
+  .wt-structure .quality-inner { margin-top: 40px; padding-top: 36px; border-top: 1px solid var(--line); }
+  .wt-structure .quality-inner .eyebrow { margin-bottom: 8px; }
+  .wt-structure .quality-inner h3 { font-size: 1.35rem; margin-bottom: 12px; }
+  .wt-structure .quality-inner p { font-size: 1rem; line-height: 1.6; color: var(--text-2); }
+  .wt-structure .quality-inner .quality-cert p { font-size: .75rem; line-height: 1.4; }
+  .wt-structure .settlement-note { margin: 32px 0 0; padding: 24px 28px; border-left: 3px solid #edc6a4; border-radius: 0 20px 20px 0; background: #fff8f1; font-size: 1rem; line-height: 1.6; color: var(--text-2); }
+  .wt-structure .settlement-note strong { color: var(--text); }
+  .wt-structure .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wt-structure .price-card:first-child strong { color: var(--rose); }
+  .wt-structure .price-note { margin: 24px auto 0; max-width: 720px; text-align: center; font-size: .95rem; line-height: 1.6; color: var(--text-2); }
+  .wt-structure .close { scroll-margin-top: 110px; }
+  .wt-structure .hero .reassurance { max-width: 640px; margin-inline: auto; }
+  @media (max-width: 900px) { .wt-structure .roles-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) { .wt-structure .dashboard-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) { #whotrain-portage .wt-preinsc-row { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
-<div id="whotrain-portage">
-  <section class="wt-hero">
-    <div class="wt-hero-inner">
-      <div class="wt-hero-eyebrow">Structures de portage · CAE · Coopératives</div>
-      <h1>Ajoutez la formation à votre offre de portage.<br><span class="wt-gradient">Sans gérer Qualiopi.</span></h1>
-      <p class="wt-hero-sub">Avec Whotrain et MC Consulting, vos formateurs peuvent proposer des formations éligibles aux financements OPCO tout en restant rattachés à votre structure.<br><br>Vous continuez à gérer le portage, l'accompagnement et la facturation. Whotrain apporte la plateforme. MC Consulting apporte le cadre Qualiopi.</p>
-      <a href="https://www.whotrain.com/portage-salarial-formateur#contactportage" target="_top" class="wt-btn">Évaluer la compatibilité de votre structure →</a>
-      <p class="wt-hero-proof">Partenariat gratuit · Cadre Qualiopi MC Consulting · Formateurs autonomes</p>
+<main class="wt-structure" id="whotrain-portage">
+  <section class="hero" aria-labelledby="portage-title">
+    <div class="hero-inner">
+      <h1 id="portage-title">Ajoutez la formation à votre offre.<br><span class="gradient">Le cadre Qualiopi est déjà là.</span></h1>
+      <p class="lead">Société de portage ou coopérative, donnez à vos salariés portés et entrepreneurs salariés accès au cadre Qualiopi de MC Consulting. Whotrain centralise les missions et les documents. Vous conservez leur accompagnement et leur rémunération.</p>
+      <div class="actions">
+        <a class="btn btn-rose" href="#contactportage">Créer votre espace</a>
+        <a class="btn btn-line" href="mailto:portage@whotrain.com">Étudions votre fonctionnement</a>
+      </div>
+      <p class="reassurance">Aucun abonnement pour votre structure. Vos professionnels restent autonomes.</p>
     </div>
   </section>
 
-  <section class="wt-section">
-    <div class="wt-section-inner">
-      <div class="wt-section-header">
-        <h2>Pourquoi les sociétés de portage rejoignent Whotrain</h2>
-        <p>Un moyen simple d'enrichir votre offre sans modifier votre cœur de métier.</p>
-      </div>
-      <div class="wt-feature-grid">
-        <div class="wt-feature-card"><div class="wt-feature-icon">+</div><div><h4>Développer leur offre</h4><p>Proposez un nouveau service à vos formateurs sans modifier votre cœur de métier.</p></div></div>
-        <div class="wt-feature-card"><div class="wt-feature-icon">↗</div><div><h4>Générer davantage d'activité</h4><p>Permettez à vos portés d'accéder à davantage de missions et d'opportunités.</p></div></div>
-        <div class="wt-feature-card"><div class="wt-feature-icon">Q</div><div><h4>Éviter la complexité Qualiopi</h4><p>Sans audit, sans documentation qualité à maintenir, sans certification à obtenir.</p></div></div>
-        <div class="wt-feature-card"><div class="wt-feature-icon">≡</div><div><h4>Rester concentré sur votre métier</h4><p>Vous gérez le portage. Nous gérons le cadre formation.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wt-section">
-    <div class="wt-section-inner">
-      <div class="wt-section-header">
-        <h2>Pour quels acteurs ?</h2>
-        <p>Cette solution s'adresse notamment aux structures qui accompagnent des experts métiers, des consultants ou des formateurs.</p>
-      </div>
-      <div class="wt-feature-grid">
-        <div class="wt-feature-card"><div class="wt-feature-icon">PS</div><div><h4>Sociétés de portage salarial</h4><p>Pour enrichir l'offre proposée aux consultants formateurs.</p></div></div>
-        <div class="wt-feature-card"><div class="wt-feature-icon">CAE</div><div><h4>Coopératives d'activité et d'emploi</h4><p>Pour accompagner des entrepreneurs salariés qui vendent de la formation.</p></div></div>
-        <div class="wt-feature-card"><div class="wt-feature-icon">CO</div><div><h4>Coopératives de formateurs</h4><p>Pour mutualiser le cadre formation sans alourdir la structure.</p></div></div>
-        <div class="wt-feature-card"><div class="wt-feature-icon">RC</div><div><h4>Réseaux de consultants</h4><p>Pour proposer un cadre opérationnel aux experts qui forment.</p></div></div>
-        <div class="wt-feature-card"><div class="wt-feature-icon">FR</div><div><h4>Collectifs de freelances</h4><p>Pour ouvrir des opportunités de formation à des indépendants qualifiés.</p></div></div>
-        <div class="wt-feature-card"><div class="wt-feature-icon">EX</div><div><h4>Structures accompagnant des experts</h4><p>Pour rendre leurs savoir-faire accessibles aux entreprises clientes.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wt-section">
-    <div class="wt-section-inner">
-      <div class="wt-section-header">
-        <h2>Un même besoin, trois enjeux</h2>
-        <p>Pour les structures qui accompagnent des formateurs, Qualiopi peut vite devenir un sujet lourd à porter seul.</p>
-      </div>
-      <div class="wt-card-grid-3">
-        <div class="wt-card">
-          <div class="wt-icon">✓</div>
-          <div class="wt-eyebrow">Conformité</div>
-          <h4>Qualiopi pèse vite lourd</h4>
-          <p>Audits, preuves, programmes, évaluations, conformité documentaire : sur des volumes modérés, la charge peut devenir disproportionnée.</p>
-        </div>
-        <div class="wt-card">
-          <div class="wt-icon">↗</div>
-          <div class="wt-eyebrow">Développement</div>
-          <h4>Vos formateurs veulent vendre plus facilement</h4>
-          <p>Le cadre Qualiopi leur permet d'adresser des entreprises qui souhaitent mobiliser leur OPCO.</p>
-        </div>
-        <div class="wt-card">
-          <div class="wt-icon">★</div>
-          <div class="wt-eyebrow">Différenciation</div>
-          <h4>Votre offre doit se différencier</h4>
-          <p>Dans un marché concurrentiel, proposer un accès à un cadre Qualiopi devient un véritable avantage.</p>
-        </div>
+  <section class="section" aria-labelledby="benefices-title">
+    <div class="wrap">
+      <div class="section-heading"><h2 id="benefices-title">Un nouveau service, des bénéfices partagés</h2><p>Votre structure enrichit son offre. Vos professionnels développent leur activité de formation.</p></div>
+      <div class="uses-grid">
+        <article class="use-card">
+          <p class="eyebrow">Pour votre structure</p>
+          <h3>Enrichissez votre offre</h3>
+          <ul class="card-list">
+            <li>Un service supplémentaire à proposer à vos formateurs</li>
+            <li>Aucun frais d’entrée ni abonnement</li>
+            <li>Une vue centralisée sur leur activité</li>
+            <li>Votre relation avec eux est préservée</li>
+          </ul>
+        </article>
+        <article class="use-card client">
+          <p class="eyebrow">Pour vos formateurs</p>
+          <h3>Ouvrez de nouvelles possibilités</h3>
+          <ul class="card-list">
+            <li>Un accès au cadre Qualiopi pour leurs formations</li>
+            <li>La possibilité d’inviter leurs propres clients</li>
+            <li>L’accès aux besoins publiés sur Whotrain</li>
+            <li>Le choix de leurs tarifs et de leurs missions</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="wt-section">
-    <div class="wt-section-inner">
-      <div class="wt-value">
-        <h2>Votre métier reste le portage.<br><em>Le cadre formation est orchestré.</em></h2>
-        <p>Whotrain vous permet d'enrichir votre offre sans transformer votre structure en organisme de formation.</p>
+  <section class="soft channels" aria-labelledby="activite-title">
+    <div class="wrap">
+      <div class="section-heading"><h2 id="activite-title">Deux façons de développer leur activité</h2><p>Vos formateurs gardent leur autonomie commerciale et choisissent leurs opportunités.</p></div>
+      <div class="uses-grid">
+        <article class="use-card">
+          <p class="eyebrow">Leur relation commerciale</p>
+          <h3>Ils viennent avec leur client</h3>
+          <p>Ils invitent l’entreprise sur Whotrain et conservent leur relation directe. La plateforme centralise les échanges et les documents de la formation.</p>
+        </article>
+        <article class="use-card">
+          <p class="eyebrow">De nouvelles opportunités</p>
+          <h3>Ils répondent aux besoins des entreprises</h3>
+          <p>Ils consultent les annonces et proposent leur programme, leur prix et leurs disponibilités. L’entreprise échange avec eux et choisit son intervenant.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="wt-section">
-    <div class="wt-section-inner">
-      <div class="wt-section-header">
-        <h2>Ce qui change avec Whotrain</h2>
-        <p>Un dispositif pensé pour vos formateurs, mais aussi pour votre gestion quotidienne.</p>
+  <section class="section" aria-labelledby="roles-title">
+    <div class="wrap">
+      <div class="section-heading"><h2 id="roles-title">Chacun garde son rôle</h2><p>Votre structure accompagne les professionnels. Whotrain et MC Consulting apportent les outils et le cadre formation.</p></div>
+      <div class="feature-grid roles-grid">
+        <article class="feature">
+          <p class="eyebrow">L’accompagnement</p>
+          <h3>Votre structure</h3>
+          <p>Vous validez les rattachements, accompagnez vos professionnels et les rémunérez selon vos modalités habituelles.</p>
+          <p class="role-label">La relation avec vos professionnels reste la vôtre.</p>
+        </article>
+        <article class="feature">
+          <p class="eyebrow">La plateforme</p>
+          <h3>Whotrain</h3>
+          <p>Les profils, les propositions, les échanges, les missions et les documents sont regroupés dans un même environnement.</p>
+          <p class="role-label">Un espace pour suivre votre activité formation.</p>
+        </article>
+        <article class="feature">
+          <p class="eyebrow">Le cadre formation</p>
+          <h3>MC Consulting</h3>
+          <p>L’organisme partenaire porte les conventions de formation, le cadre Qualiopi et la relation de facturation avec l’entreprise cliente.</p>
+          <p class="role-label">Un interlocuteur de facturation pour votre structure.</p>
+        </article>
       </div>
-      <div class="wt-card-grid-3">
-        <div class="wt-change-card">
-          <div class="wt-change-icon">+</div>
-          <h3>Un service supplémentaire pour vos portés</h3>
-          <p>Vous pouvez leur proposer un canal d'activité complémentaire et un cadre adapté aux formations financées.</p>
+      <aside class="quality-inner" aria-label="Organisme de formation partenaire">
+        <div class="quality-logo"><img src="/images/brand/logo-mc-consulting-30-2024-b-cfiYeahTYFRfjXjk.png" alt="MC Consulting" width="88" height="88" loading="lazy"></div>
+        <div>
+          <p class="eyebrow">MC Consulting</p>
+          <h3>Organisme de formation partenaire certifié Qualiopi</h3>
+          <p>Les conventions de formation sont portées par MC Consulting. Une prise en charge OPCO est possible selon les conditions du financeur et les fonds disponibles.</p>
         </div>
-        <div class="wt-change-card">
-          <div class="wt-change-icon">≡</div>
-          <h3>Un flux administratif lisible</h3>
-          <p>Rattachement, validation, bons de commande, facturation : chaque étape est tracée dans la plateforme.</p>
+        <div class="quality-cert">
+          <img src="/images/brand/logoqualiopi-300dpi-avec-marianne-C7baajo32JwE586o.png" alt="Qualiopi — processus certifié" width="164" height="68" loading="lazy">
+          <p>La certification qualité a été délivrée au titre de la catégorie d’action suivante : Actions de formation</p>
+          <a href="/documents/certificat-qualiopi-mc-consulting.pdf" target="_blank" rel="noopener">Voir le certificat</a>
         </div>
-        <div class="wt-change-card">
-          <div class="wt-change-icon">□</div>
-          <h3>Un risque Qualiopi non internalisé</h3>
-          <p>Les missions réalisées dans ce dispositif s'appuient sur le cadre Qualiopi de MC Consulting.</p>
-        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="parcours-title">
+    <div class="wrap">
+      <div class="section-heading"><h2 id="parcours-title">De votre espace à la première mission</h2><p>Un parcours partagé entre votre structure, vos formateurs et MC Consulting.</p></div>
+      <div class="steps">
+        <article class="step"><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-5h6v5M8 7h2m4 0h2M8 11h2m4 0h2"/></svg></span><h3>Votre structure rejoint Whotrain</h3><p>Nous ouvrons votre espace et définissons ensemble les modalités pratiques du partenariat.</p></article>
+        <article class="step"><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span><h3>Vos formateurs se rattachent</h3><p>Ils créent leur profil et indiquent votre structure. Vous recevez leur demande et validez le rattachement.</p></article>
+        <article class="step"><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8m-8 4h5"/></svg></span><h3>La formation est contractualisée</h3><p>Le formateur convient de la prestation avec l’entreprise. MC Consulting porte la convention et adresse le bon de commande à votre structure.</p></article>
+        <article class="step"><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><h3>La mission est réalisée et facturée</h3><p>Le formateur anime la prestation. Votre structure facture MC Consulting, puis rémunère son professionnel selon ses modalités habituelles.</p></article>
+      </div>
+      <p class="settlement-note"><strong>Le règlement à votre structure intervient après encaissement du client par MC Consulting.</strong> Vous rémunérez ensuite votre professionnel selon vos modalités habituelles.</p>
+    </div>
+  </section>
+
+  <section class="soft" aria-labelledby="espace-title">
+    <div class="wrap">
+      <div class="section-heading"><h2 id="espace-title">Votre activité formation, au même endroit</h2><p>Un espace dédié à votre structure pour suivre vos professionnels, leurs missions et les documents associés.</p></div>
+      <div class="feature-grid dashboard-grid">
+        <article class="feature"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></div><h3>Les professionnels rattachés</h3><p>Retrouvez les profils liés à votre structure et validez les demandes de rattachement.</p></article>
+        <article class="feature"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a8 8 0 0 1-8 8H7l-5 3 1-7a8 8 0 1 1 18-4Z"/><path d="M7 10h10M7 14h6"/></svg></div><h3>Les missions</h3><p>Suivez les prestations et l’activité des professionnels rattachés depuis votre espace dédié.</p></article>
+        <article class="feature"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8m-8 4h5"/></svg></div><h3>Les documents</h3><p>Accédez aux conventions, aux bons de commande et aux justificatifs associés aux formations.</p></article>
+        <article class="feature"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v18h18M8 16v-5m5 5V6m5 10v-7"/></svg></div><h3>La facturation</h3><p>Retrouvez les éléments et les montants associés aux missions pour préparer votre suivi administratif et comptable.</p></article>
       </div>
     </div>
   </section>
 
-  <section class="wt-section">
-    <div class="wt-section-inner">
-      <div class="wt-section-header">
-        <h2>En interne vs avec Whotrain</h2>
-        <p>Une façon plus légère de proposer un cadre formation à vos professionnels.</p>
+  <section class="section" aria-labelledby="tarifs-title">
+    <div class="wrap">
+      <div class="section-heading"><h2 id="tarifs-title">Aucun frais fixe pour votre structure</h2><p>Une commission s’applique uniquement aux missions de formation réalisées.</p></div>
+      <div class="pricing-grid">
+        <article class="price-card"><h3>Accès pour votre structure</h3><strong>0 €</strong><p>Aucun abonnement ni frais d’entrée. Vous ouvrez votre espace et accompagnez vos formateurs.</p></article>
+        <article class="price-card"><h3>Mission apportée par Whotrain</h3><strong>20%</strong><p>De commission par mission de formation réalisée lorsque l’opportunité vient de la plateforme.</p></article>
+        <article class="price-card"><h3>Client apporté par le formateur</h3><strong>10%</strong><p>De commission par mission de formation réalisée lorsque le formateur vient avec son propre client.</p></article>
       </div>
-      <div class="wt-table-wrap">
-        <table class="wt-compare-table">
-          <thead>
-            <tr>
-              <th style="width:40%">Sujet</th>
-              <th style="width:30%">Gestion en interne</th>
-              <th style="width:30%">Avec Whotrain</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Certification Qualiopi</td><td>À obtenir et maintenir</td><td><span class="wt-check">✓</span> Portée par MC Consulting</td></tr>
-            <tr><td>Documentation qualité</td><td>À produire et suivre</td><td><span class="wt-check">✓</span> Orchestrée dans le flux</td></tr>
-            <tr><td>Audits et surveillance</td><td>À préparer</td><td><span class="wt-check">✓</span> Non internalisés</td></tr>
-            <tr><td>Acquisition</td><td>Dépend essentiellement des formateurs</td><td><span class="wt-check">✓</span> Canal complémentaire Whotrain</td></tr>
-            <tr><td>Espace de suivi</td><td>À construire</td><td><span class="wt-check">✓</span> Inclus</td></tr>
-            <tr><td>Engagement</td><td>Coûts fixes possibles</td><td><span class="wt-check">✓</span> Aucun volume minimum</td></tr>
-          </tbody>
-        </table>
+      <p class="price-note">La commission s’applique sur le tarif fixé librement par le formateur et correspond aux services de la plateforme, à la gestion administrative et au cadre Qualiopi.</p>
+    </div>
+  </section>
+
+  <section class="close wt-preinsc-section" id="contactportage">
+    <h2>Créez l’espace formation de votre structure</h2>
+    <p>Renseignez vos coordonnées pour recevoir votre lien de connexion et poursuivre la création de votre espace.</p>
+    <div class="wt-preinsc">
+      <form class="wt-preinsc-form" id="preinsc-form" novalidate>
+        <input class="wt-preinsc-honey" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="wt-preinsc-row">
+          <div class="wt-preinsc-field">
+            <label for="preinsc-prenom">Prénom</label>
+            <input id="preinsc-prenom" name="prenom" type="text" autocomplete="given-name" required>
+            <span class="wt-preinsc-err" id="err-prenom">Indiquez votre prénom.</span>
+          </div>
+          <div class="wt-preinsc-field">
+            <label for="preinsc-nom">Nom</label>
+            <input id="preinsc-nom" name="nom" type="text" autocomplete="family-name" required>
+            <span class="wt-preinsc-err" id="err-nom">Indiquez votre nom.</span>
+          </div>
+        </div>
+        <div class="wt-preinsc-field">
+          <label for="preinsc-siret">SIRET</label>
+          <input id="preinsc-siret" name="siret" type="text" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="14 chiffres" required>
+          <span class="wt-preinsc-err" id="err-siret">SIRET invalide (14 chiffres).</span>
+        </div>
+        <div class="wt-preinsc-field">
+          <label for="preinsc-email">Email</label>
+          <input id="preinsc-email" name="email" type="email" autocomplete="email" required>
+          <span class="wt-preinsc-err" id="err-email">Email invalide.</span>
+        </div>
+        <button type="submit" class="wt-btn btn btn-rose" id="preinsc-submit">Créer votre espace</button>
+        <p class="wt-preinsc-global-err" id="preinsc-global-err">Envoi impossible. Réessayez dans un instant.</p>
+      </form>
+      <div class="wt-preinsc-success" id="preinsc-success" role="status" aria-live="polite">
+        <p>Vous allez recevoir un lien de connexion. Merci</p>
       </div>
     </div>
   </section>
 
-  <section class="wt-section">
-    <div class="wt-section-inner">
-      <div class="wt-section-header">
-        <h2>Votre espace structure</h2>
-        <p>Tout ce qu'il faut pour suivre vos formateurs rattachés et garder un flux clair.</p>
-      </div>
-      <div class="wt-feature-grid">
-        <div class="wt-feature-card"><div class="wt-feature-icon">ID</div><div><h4>Formateurs rattachés</h4><p>Visualisez les profils liés à votre structure.</p></div></div>
-        <div class="wt-feature-card"><div class="wt-feature-icon">OK</div><div><h4>Validation des rattachements</h4><p>Confirmez les demandes de rattachement depuis votre espace.</p></div></div>
-        <div class="wt-feature-card"><div class="wt-feature-icon">M</div><div><h4>Missions à facturer</h4><p>Identifiez rapidement les missions à traiter côté facturation.</p></div></div>
-        <div class="wt-feature-card"><div class="wt-feature-icon">BC</div><div><h4>Bons de commande disponibles</h4><p>Retrouvez les documents utiles pour chaque mission concrétisée.</p></div></div>
-        <div class="wt-feature-card"><div class="wt-feature-icon">€</div><div><h4>Montants en attente</h4><p>Suivez les montants associés aux missions en cours.</p></div></div>
-        <div class="wt-feature-card"><div class="wt-feature-icon">CSV</div><div><h4>Export mensuel</h4><p>Exportez les éléments utiles à votre suivi administratif et comptable.</p></div></div>
-        <div class="wt-feature-card"><div class="wt-feature-icon">ADM</div><div><h4>Suivi administratif centralisé</h4><p>Gardez les informations clés au même endroit.</p></div></div>
-        <div class="wt-feature-card"><div class="wt-feature-icon">↺</div><div><h4>Historique des missions</h4><p>Gardez une trace claire des rattachements, missions et documents liés à votre structure.</p></div></div>
-      </div>
-    </div>
+  <section class="wt-site-faq" id="questions-frequentes" aria-labelledby="faq-title" itemscope itemtype="https://schema.org/FAQPage">
+    <div class="faq-header"><h2 id="faq-title">Questions fréquentes</h2></div>
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">Notre structure doit-elle obtenir la certification Qualiopi ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Non. Pour les formations réalisées dans ce dispositif, MC Consulting porte les conventions et le cadre de sa certification Qualiopi. Votre structure n’a pas à obtenir cette certification pour ces prestations.</p></div>
+    </details>
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">La solution s’adresse-t-elle aussi aux coopératives et aux CAE ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Oui. La solution s’adresse aux sociétés de portage et aux coopératives qui accompagnent des professionnels proposant des formations, notamment les coopératives d’activité et d’emploi. Les modalités du partenariat sont définies avec votre structure en fonction de son fonctionnement.</p></div>
+    </details>
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">Nos professionnels restent-ils rattachés à notre structure ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Oui. Chaque formateur crée son profil sur Whotrain et demande son rattachement à votre structure. Vous validez cette demande depuis votre espace et conservez sa relation d’accompagnement et de rémunération.</p></div>
+    </details>
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">Les formateurs peuvent-ils venir avec leurs propres clients ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Oui. Un formateur peut inviter son entreprise cliente sur Whotrain et conserver sa relation commerciale. Il reste autonome dans sa prospection, ses échanges et la définition de ses tarifs. Pour ces formations, la commission est de 10 % par mission réalisée.</p></div>
+    </details>
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">Qui contractualise avec l’entreprise cliente et qui facture ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">MC Consulting porte la convention de formation avec l’entreprise cliente et lui facture la prestation. MC Consulting adresse un bon de commande à votre structure, qui lui facture la prestation selon les modalités du partenariat.</p></div>
+    </details>
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">Quand notre structure est-elle réglée ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">MC Consulting règle votre structure après encaissement du règlement de l’entreprise cliente. Votre structure rémunère ensuite son salarié porté ou son entrepreneur salarié selon ses modalités habituelles.</p></div>
+    </details>
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">Quels frais et commissions s’appliquent ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Votre structure ne paie ni abonnement ni frais d’entrée. Une commission s’applique aux missions de formation réalisées : 20 % lorsque la mission est apportée par Whotrain et 10 % lorsque le formateur apporte son client. Elle s’applique sur le tarif fixé par le formateur.</p></div>
+    </details>
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">Comment créer notre espace structure ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Complétez le <a href="#contactportage">formulaire de préinscription</a> avec votre prénom, votre nom, le SIRET de votre structure et votre email. Vous recevrez un lien de connexion pour poursuivre la création de votre espace. Pour échanger sur votre fonctionnement, contactez <a href="mailto:portage@whotrain.com">portage@whotrain.com</a>.</p></div>
+    </details>
   </section>
+</main>
 
-  <section class="wt-section">
-    <div class="wt-section-inner">
-      <div class="wt-callout">
-        <div class="wt-callout-eyebrow">Cadre Qualiopi</div>
-        <h3>Cadre Qualiopi porté par MC Consulting</h3>
-        <p>Pour les missions concernées, MC Consulting intervient comme organisme de formation partenaire certifié Qualiopi.<br><br>Vos formateurs peuvent ainsi proposer des formations entrant dans un cadre de financement OPCO, sous réserve des règles applicables à chaque dossier.</p>
-      </div>
-    </div>
-  </section>
+<script>
+(function () {
+  var form = document.getElementById('preinsc-form');
+  if (!form) return;
 
-  <section class="wt-section" id="fonctionnement">
-    <div class="wt-section-inner">
-      <div class="wt-section-header">
-        <h2>Comment ça marche</h2>
-        <p>De l'ouverture de votre espace à la facturation, le parcours reste clair pour chaque acteur.</p>
-      </div>
-      <div class="wt-steps">
-        <div class="wt-step"><div class="wt-step-line"><div class="wt-step-dot">1</div></div><div class="wt-step-content"><h4>Nous ouvrons votre espace structure</h4><p>Nous validons ensemble le cadre du partenariat et les modalités pratiques.</p></div></div>
-        <div class="wt-step"><div class="wt-step-line"><div class="wt-step-dot">2</div></div><div class="wt-step-content"><h4>Vos formateurs s'inscrivent</h4><p>Ils créent leur profil Whotrain et indiquent leur rattachement à votre structure.</p></div></div>
-        <div class="wt-step"><div class="wt-step-line"><div class="wt-step-dot">3</div></div><div class="wt-step-content"><h4>Vous validez le rattachement</h4><p>Depuis votre espace, vous confirmez que le formateur est bien porté ou accompagné par votre organisation.</p></div></div>
-        <div class="wt-step"><div class="wt-step-line"><div class="wt-step-dot">4</div></div><div class="wt-step-content"><h4>Ils répondent aux opportunités</h4><p>Ils publient leurs offres, échangent avec les entreprises et fixent leurs tarifs.</p></div></div>
-        <div class="wt-step"><div class="wt-step-line"><div class="wt-step-dot">5</div></div><div class="wt-step-content"><h4>La mission est cadrée</h4><p>Whotrain orchestre les documents. MC Consulting intervient sur le cadre Qualiopi.</p></div></div>
-        <div class="wt-step"><div class="wt-step-line"><div class="wt-step-dot">6</div></div><div class="wt-step-content"><h4>Votre structure facture</h4><p>Vous facturez selon le flux prévu puis rémunérez le formateur selon vos règles internes.</p></div></div>
-      </div>
-    </div>
-  </section>
+  var ENDPOINT = 'https://formsubmit.co/ajax/r-one%2Bcarrierorganization@mail.grokbot.com';
+  var submitBtn = document.getElementById('preinsc-submit');
+  var success = document.getElementById('preinsc-success');
+  var globalErr = document.getElementById('preinsc-global-err');
 
-  <section class="wt-section">
-    <div class="wt-section-inner">
-      <div class="wt-section-header">
-        <h2>Une tarification simple</h2>
-        <p>Vous connaissez les règles dès le départ.</p>
-      </div>
-      <div class="wt-pricing-grid">
-        <div class="wt-pricing-card">
-          <div class="wt-pricing-profile">Votre structure</div>
-          <div class="wt-pricing-value">0 €</div>
-          <div class="wt-pricing-desc">Aucun abonnement. Aucun frais d'inscription. Aucun engagement de volume.</div>
-        </div>
-        <div class="wt-pricing-card">
-          <div class="wt-pricing-profile">Mission apportée par Whotrain</div>
-          <div class="wt-pricing-value">20%</div>
-          <div class="wt-pricing-desc">Commission appliquée lorsque la mission vient de la plateforme.</div>
-        </div>
-        <div class="wt-pricing-card">
-          <div class="wt-pricing-profile">Client apporté par le formateur</div>
-          <div class="wt-pricing-value">10%</div>
-          <div class="wt-pricing-desc">Commission réduite lorsque le formateur vient avec son propre client.</div>
-        </div>
-      </div>
-    </div>
-  </section>
+  function val(id) { return (document.getElementById(id).value || '').trim(); }
+  function digits(s) { return s.replace(/\D/g, ''); }
+  function isEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
+  function setErr(id, on) {
+    var input = document.getElementById(id);
+    var err = document.getElementById('err-' + id.replace('preinsc-', ''));
+    if (input) input.classList.toggle('err', on);
+    if (err) err.classList.toggle('on', on);
+  }
 
-  <section class="wt-section">
-    <div class="wt-section-inner">
-      <div class="wt-section-header">
-        <h2>Questions fréquentes</h2>
-        <p>Les réponses aux points clés avant d'ouvrir votre espace structure.</p>
-      </div>
-      <div class="wt-faq-list">
-        <div class="wt-faq-item">
-          <h4>Devons-nous obtenir Qualiopi ?</h4>
-          <p>Non. Le dispositif s'appuie sur MC Consulting, organisme de formation certifié Qualiopi.</p>
-        </div>
-        <div class="wt-faq-item">
-          <h4>Devons-nous modifier notre fonctionnement de portage ?</h4>
-          <p>Non. Vous continuez à gérer vos formateurs selon vos règles habituelles.</p>
-        </div>
-        <div class="wt-faq-item">
-          <h4>Nos formateurs restent-ils rattachés à notre structure ?</h4>
-          <p>Oui. Whotrain ne modifie pas votre relation avec eux.</p>
-        </div>
-        <div class="wt-faq-item">
-          <h4>Y a-t-il un abonnement ou un engagement minimum ?</h4>
-          <p>Non. L'accès est gratuit pour votre structure.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  ['preinsc-prenom', 'preinsc-nom', 'preinsc-siret', 'preinsc-email'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function () {
+      setErr(id, false);
+      globalErr.classList.remove('on');
+    });
+  });
 
-</div>
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    globalErr.classList.remove('on');
+
+    var prenom = val('preinsc-prenom');
+    var nom = val('preinsc-nom');
+    var siret = digits(val('preinsc-siret'));
+    var email = val('preinsc-email');
+    var honey = (form.querySelector('[name="_gotcha"]').value || '').trim();
+    if (honey) return;
+
+    var ok = true;
+    if (!prenom) { setErr('preinsc-prenom', true); ok = false; }
+    if (!nom) { setErr('preinsc-nom', true); ok = false; }
+    if (siret.length !== 14) { setErr('preinsc-siret', true); ok = false; }
+    if (!isEmail(email)) { setErr('preinsc-email', true); ok = false; }
+    if (!ok) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Envoi…';
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        prenom: prenom,
+        nom: nom,
+        siret: siret,
+        email: email,
+        type: 'carrier-organization',
+        page: 'portage-salarial-formateur',
+        _subject: 'Préinscription carrier organization — Whotrain',
+        _template: 'table',
+        _captcha: 'false'
+      })
+    })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function () {
+        form.classList.add('is-off');
+        success.classList.add('on');
+      })
+      .catch(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Créer votre espace';
+        globalErr.classList.add('on');
+      });
+  });
+})();
+</script>

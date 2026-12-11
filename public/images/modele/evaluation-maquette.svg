@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="386" height="120" viewBox="0 0 386 120">
+  <defs>
+    <path id="star" d="m12 1.8 3.1 6.3 7 1-5.05 4.93 1.19 6.96L12 17.7l-6.24 3.29 1.19-6.96L1.9 9.1l7-1Z"/>
+    <clipPath id="half"><rect width="12" height="24"/></clipPath>
+  </defs>
+  <rect x="1" y="1" width="384" height="118" rx="16" fill="#fffaf7" stroke="#e1dcd8" stroke-width="1.5"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="65" y="70" font-size="31" font-weight="600" fill="#00c84d">4.5<tspan font-size="20" font-weight="400" fill="#687b96">/5</tspan></text>
+  </g>
+  <g transform="translate(174 47) scale(1.2)" fill="#fd7f08" stroke="#fd7f08" stroke-linejoin="round" stroke-width=".6">
+    <use href="#star"/>
+    <use href="#star" x="27"/>
+    <use href="#star" x="54"/>
+    <use href="#star" x="81"/>
+    <g transform="translate(108)">
+      <use href="#star" fill="none" stroke="#d5dce3" stroke-width="1.5"/>
+      <use href="#star" clip-path="url(#half)" stroke="none"/>
+    </g>
+  </g>
+</svg>

@@ -7,13 +7,14 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { file, title, description, noindex = false } = Astro.props;
+const { file, title, description, noindex = false, jsonLd } = Astro.props;
 const embed = loadEmbed(file);
 ---
 
-<Base title={title} description={description} noindex={noindex}>
+<Base title={title} description={description} noindex={noindex} jsonLd={jsonLd}>
   <Fragment slot="head" set:html={`${embed.links}\n${embed.styles}`} />
   <Fragment set:html={embed.body} />
   <Fragment slot="scripts">

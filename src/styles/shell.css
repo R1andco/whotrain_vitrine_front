@@ -82,7 +82,8 @@ body {
   text-decoration: none;
 }
 
-.wt-nav a[aria-current="page"] {
+.wt-nav a[aria-current="page"],
+.wt-menu-panel a[aria-current="page"] {
   color: var(--wt-rose);
 }
 
@@ -295,6 +296,14 @@ body {
   font-size: 0.95rem;
 }
 
+.wt-table-scroll {
+  overflow-x: auto;
+}
+
+.wt-table-scroll table {
+  min-width: 640px;
+}
+
 .wt-prose th,
 .wt-prose td {
   border-top: 1px solid var(--wt-line);
@@ -394,3 +403,55 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* FAQ des pages marketing : format de la page Tarifs. */
+.wt-site-faq {
+  box-sizing: border-box;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 60px 24px 120px;
+  scroll-margin-top: 110px;
+  font-family: var(--wt-font);
+  color: var(--wt-ink);
+}
+.wt-site-faq .faq-header { text-align: center; margin-bottom: 40px; }
+.wt-site-faq .faq-header h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.wt-site-faq .faq-item { border-bottom: 1px solid var(--wt-line); padding: 20px 0; }
+.wt-site-faq .faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.wt-site-faq .faq-q::-webkit-details-marker { display: none; }
+.wt-site-faq .faq-q:focus-visible { outline: 3px solid var(--wt-rose); outline-offset: 5px; border-radius: 6px; }
+.wt-site-faq .arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f5f5f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: 12px;
+  font-size: 0.7rem;
+  color: #86868b;
+  transition: transform .3s, background .3s;
+}
+.wt-site-faq .faq-item[open] .arrow { transform: rotate(180deg); background: rgba(254,54,170,.08); color: var(--wt-rose); }
+.wt-site-faq .faq-a { padding-top: 14px; }
+.wt-site-faq .faq-a p { margin: 0; font-size: .9rem; color: #6e6e73; line-height: 1.6; }
+.wt-site-faq .faq-a a { text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .wt-site-faq .arrow { transition: none; } }

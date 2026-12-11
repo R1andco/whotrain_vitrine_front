@@ -3,416 +3,729 @@
 <title>Whotrain Accueil</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&#x26;display=swap" rel="stylesheet">
 <style>
-  :root {
-    --white: #ffffff;
-    --bg: #f6f6f7;
-    --dark: #1d1d1f;
-    --text: #1d1d1f;
-    --text-2: #6e6e73;
-    --text-3: #86868b;
-    --rose: #FE36AA;
-    --divider: rgba(0,0,0,0.06);
+  .wt-home {
+    --white: #fff; --bg: #f5f5f7; --dark: #1d1d1f; --text: #1d1d1f;
+    --text-2: #6e6e73; --text-3: #86868b; --rose: #fe36aa; --orange: #fd7f08;
+    --line: rgba(0,0,0,.09); --radius: 28px;
     --font: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font); color: var(--text); background: var(--white);
+    -webkit-font-smoothing: antialiased; padding-bottom: 104px;
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: var(--font); color: var(--text); background: var(--white); -webkit-font-smoothing: antialiased; }
+  .wt-home * { box-sizing: border-box; }
+  .wt-home [hidden] { display: none !important; }
+  .wt-home h1, .wt-home h2, .wt-home h3, .wt-home h4, .wt-home p, .wt-home figure { margin: 0; }
+  .wt-home a { color: inherit; text-decoration: none; }
+  .wt-home img { max-width: 100%; display: block; }
+  .wt-home .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+  .wt-home .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .wt-home .gradient { background: linear-gradient(110deg, var(--rose) 8%, var(--orange) 96%); background-clip: text; -webkit-background-clip: text; color: transparent; }
+  .wt-home .eyebrow { font-size: .875rem; font-weight: 700; letter-spacing: .025em; }
+  .wt-home .btn {
+    min-height: 52px; padding: 14px 25px; display: inline-flex; align-items: center; justify-content: center;
+    border: 1.5px solid transparent; border-radius: 980px; font-family: var(--font); font-size: .95rem;
+    font-weight: 700; line-height: 1.4; text-align: center; cursor: pointer; appearance: none;
+    transition: transform .2s, box-shadow .2s, background .2s, border-color .2s;
+  }
+  .wt-home .btn:hover { transform: translateY(-2px); }
+  .wt-home .btn:focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; }
+  .wt-home .btn-rose { background: var(--rose); color: #fff; }
+  .wt-home .btn-rose:hover { box-shadow: 0 6px 24px rgba(254,54,170,.22); }
+  .wt-home .btn-line { background: #fff; color: var(--text); border-color: rgba(0,0,0,.14); }
+  .wt-home .btn-line:hover { background: #f5f5f7; border-color: rgba(0,0,0,.25); }
+  .wt-home .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
+  .wt-home .btn-ghost:hover { background: rgba(255,255,255,.1); }
+  .wt-home .actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; }
 
-  .hero { padding: 72px 24px 28px; text-align: center; }
-  .hero-inner { max-width: 820px; margin: 0 auto; }
-  .kicker {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--rose);
-    margin-bottom: 18px;
-  }
-  .hero h1 {
-    font-size: clamp(2.6rem, 6vw, 4.4rem);
-    font-weight: 700;
-    letter-spacing: -0.045em;
-    line-height: 1.02;
-    margin-bottom: 18px;
-  }
-  .hero h1 em { font-style: normal; color: var(--rose); }
-  .hero-sub { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--text-2); margin-bottom: 28px; }
-  .hero-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 13px 22px; border-radius: 980px;
-    font-family: var(--font); font-size: 0.95rem; font-weight: 600;
-    text-decoration: none; border: 1.5px solid transparent;
-  }
-  .btn-dark { background: var(--dark); color: var(--white); }
-  .btn-dark:hover { background: #000; }
-  .btn-line { background: var(--white); color: var(--text); border-color: rgba(0,0,0,0.14); }
-  .btn-line:hover { border-color: rgba(0,0,0,0.3); }
-  .btn-rose { background: var(--rose); color: var(--white); }
-  .btn-rose:hover { filter: brightness(0.94); }
+  /* Audience selection and the shared product introduction. */
+  .wt-home .hero { position: relative; isolation: isolate; overflow: hidden; margin: 0; background: transparent; border: 0; box-shadow: none; border-radius: 0; padding: 48px 24px 72px; text-align: center; }
+  .wt-home .hero-inner { max-width: 1080px; margin: 0 auto; }
+  .wt-home .product-intro { max-width: 1080px; margin: 0 auto 14px; font-size: 1.25rem; font-weight: 500; line-height: 1.65; color: var(--text-2); text-align: center; }
+  .wt-home .audience-switch { display: inline-grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; width: 220px; max-width: 100%; padding: 4px; margin: 0 auto 56px; border-radius: 980px; background: #f0f0f2; }
+  .wt-home .audience-choice { min-width: 0; min-height: 36px; padding: 7px 12px; border: 0; border-radius: 980px; background: transparent; color: var(--text-2); font: 600 .875rem/1.4 var(--font); cursor: pointer; transition: color .2s, background .2s, box-shadow .2s; }
+  .wt-home .audience-choice:hover, .wt-home .audience-choice[aria-pressed="true"] { color: var(--dark); }
+  .wt-home .audience-choice[aria-pressed="true"] { background: #fff; box-shadow: 0 3px 9px rgba(29,29,31,.14); }
+  .wt-home .audience-choice:focus-visible { outline: 2px solid var(--dark); outline-offset: 2px; }
+  .wt-home .hero h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); font-weight: 700; letter-spacing: -.045em; line-height: 1.08; margin-bottom: 28px; }
+  .wt-home .hero h1 .hero-line2 { display: block; }
+  .wt-home .hero .lead { font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.65; color: var(--text-2); max-width: 760px; margin: 0 auto; }
+  .wt-home .hero .actions { margin-top: 32px; }
+  .wt-home .hero .hero-note { margin-top: 22px; color: var(--text-2); font-size: .9rem; line-height: 1.5; }
+  .wt-home .btn-orange { background: var(--orange); color: #fff; }
+  .wt-home .btn-orange:hover { background: #ef7500; box-shadow: 0 6px 24px rgba(253,127,8,.18); }
+  .wt-home .no-script { margin-top: 24px; color: var(--text-2); }
+  .wt-home .no-script a { text-decoration: underline; text-underline-offset: 3px; }
 
-  .board { padding: 120px 0 72px; }
-  .board-fit {
-    width: min(1440px, 100%);
-    margin: 0 auto;
-    container-type: inline-size;
-    height: calc(655px * 100cqw / 1440px);
-    position: relative;
-  }
-  .board-stage {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 1440px;
-    height: 655px;
-    transform: scale(calc(100cqw / 1440px));
-    transform-origin: top left;
-  }
-  .board-title {
-    position: absolute;
-    left: 0;
-    top: 32px;
-    width: 1440px;
-    text-align: center;
-    white-space: nowrap;
-    font-size: 48px;
-    font-weight: 700;
-    letter-spacing: -0.045em;
-    line-height: 1.02;
-  }
-  .float { position: absolute; will-change: transform; }
-  .c-annonce { left: 94px; top: 221px; width: 356px; height: 139px; }
-  .c-mgmt { left: 518px; top: 191px; width: 402px; height: 135px; }
-  .c-marc { left: 990px; top: 166px; width: 339px; height: 138px; }
-  .c-map { left: 180px; top: 394px; width: 338px; height: 225px; }
-  .c-session { left: 574px; top: 364px; width: 420px; height: auto; z-index: 1; padding: 14px 16px 12px; }
-  .c-msg { left: 1042px; top: 332px; width: 311px; height: 127px; }
-  .c-eval { left: 1021px; top: 495px; width: 318px; height: 127px; }
-  .card {
-    background: var(--white);
-    border: 1px solid rgba(0,0,0,0.06);
-    border-radius: 18px;
-    box-shadow: 0 14px 36px rgba(0,0,0,0.07);
-    padding: 14px 16px;
-  }
-  .card .tag {
-    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--text-3); margin-bottom: 6px;
-  }
-  .card h3 { font-size: 1.02rem; font-weight: 650; letter-spacing: -0.03em; margin-bottom: 4px; }
-  .card p { color: var(--text-2); font-size: 0.86rem; line-height: 1.35; }
-  .card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .card-top .tag { margin-bottom: 0; }
-  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .pill { font-size: 12px; color: #3a3a3c; background: #f2f2f4; border-radius: 980px; padding: 4px 10px; }
-  .sum { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.03em; margin-top: 6px; }
-  .day { color: var(--text-2); font-size: 0.9rem; margin-top: 8px; }
-  .who { display: flex; align-items: center; gap: 10px; }
-  .avatar {
-    width: 36px; height: 36px; border-radius: 50%;
-    background: #f3e4ee; color: var(--rose);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.75rem; font-weight: 700; flex-shrink: 0;
-  }
-  .who strong { display: block; font-size: 0.88rem; }
-  .who span { color: var(--text-3); font-size: 0.78rem; }
-  .bubble {
-    background: #f4f4f6; border-radius: 12px; padding: 8px 10px;
-    font-size: 0.82rem; line-height: 1.35; color: var(--text); margin-top: 8px;
-  }
-  .bubble em { display: block; font-style: normal; font-size: 0.68rem; font-weight: 600; color: var(--text-3); margin-bottom: 2px; }
-  .bubble.mine { background: #fde8f4; }
-  .bubble.mine em { text-align: right; }
-  .card.c-msg { padding: 10px 12px; }
-  .c-msg .card-top { margin-bottom: 2px; }
-  .c-msg .bubble { margin-top: 4px; padding: 5px 8px; font-size: 0.78rem; line-height: 1.25; }
-  .map-card { background: #eef3f6; padding: 8px; }
-  .map-search {
-    display: flex; align-items: center; gap: 8px;
-    background: var(--white); border-radius: 980px; padding: 5px 10px; margin-bottom: 6px;
-    font-size: 10px; color: var(--text-2);
-  }
-  .map-card img { width: 100%; height: 164px; object-fit: cover; object-position: center 42%; border-radius: 12px; display: block; }
-  .mgmt { display: flex; gap: 12px; align-items: center; }
-  .thumb { width: 108px; height: 96px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
-  .portrait { width: 72px; height: 72px; border-radius: 12px; object-fit: cover; object-position: center 30%; flex-shrink: 0; }
-  .session-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
-  .c-session h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; margin: 0; line-height: 1.2; }
-  .c-session .session-top p { margin: 3px 0 0; font-size: 12px; line-height: 1.2; color: #8e8e93; }
-  .badge { background: #fde8f4; color: var(--rose); border-radius: 980px; padding: 5px 11px; font-size: 12px; font-weight: 600; white-space: nowrap; }
-  .who-line { margin: 14px 0 0; font-size: 13px; line-height: 1.2; color: #8e8e93; }
-  .who-line strong { color: var(--text); font-weight: 700; }
-  .stat-row { display: flex; gap: 6px; margin-top: 12px; }
-  .stat {
-    display: inline-flex; align-items: center; gap: 4px;
-    border: 1px solid #e4e4ea; border-radius: 980px;
-    padding: 3px 8px; font-size: 11px; line-height: 1.2;
-    color: #3a3a3c; white-space: nowrap; background: #fff;
-  }
-  .stat svg, .meta-row svg { display: block; flex-shrink: 0; }
-  .meta-row {
-    display: flex; align-items: center; gap: 8px; margin-top: 12px;
-    font-size: 11px; line-height: 1.2; color: #6e6e73; white-space: nowrap;
-  }
-  .meta-row span { display: inline-flex; align-items: center; gap: 3px; }
-  .session-go { display: flex; justify-content: flex-end; margin-top: 14px; }
-  .go {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: var(--rose); color: white; border-radius: 980px;
-    padding: 8px 14px; font-size: 13px; font-weight: 600;
-  }
-  .eval-top { display: flex; justify-content: space-between; align-items: center; font-weight: 650; margin-bottom: 8px; }
-  .score { display: flex; align-items: center; gap: 8px; background: #fde8f4; border-radius: 12px; padding: 8px 10px; }
-  .score b { font-size: 0.85rem; }
-  .score span { font-size: 0.75rem; color: var(--rose); background: white; border-radius: 980px; padding: 2px 7px; }
-  .stars { color: #f5b942; letter-spacing: 1px; }
-  .more { display: block; margin-top: 8px; color: var(--rose); font-size: 0.8rem; font-weight: 600; }
+  /* Four benefits for each audience, linked to their concrete proof. */
+  .wt-home .hero-benefits { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; max-width: 960px; margin: 30px auto 0; padding: 0; }
+  .wt-home .hero-benefits a { display: flex; align-items: center; justify-content: center; gap: 10px; height: 100%; min-height: 44px; padding: 8px 4px; font-size: 1.05rem; font-weight: 600; line-height: 1.4; }
+  .wt-home .hero-benefits svg { width: 24px; height: 24px; flex-shrink: 0; color: #b32172; }
+  .wt-home .hero-benefits a:hover { color: #b32172; }
+  .wt-home .hero-benefits a:focus-visible { outline: 2px solid #b32172; outline-offset: 3px; border-radius: 6px; }
+  .wt-home #hero-formateur .hero-benefits svg, .wt-home #hero-formateur .hero-benefits a:hover { color: #b94f00; }
+  .wt-home #hero-formateur .hero-benefits a:focus-visible { outline-color: #b94f00; }
+  .wt-home #missions-formateur, .wt-home #tarifs-formateur, .wt-home #gestion-formateur, .wt-home #cadre-qualiopi { scroll-margin-top: 120px; }
+  .wt-home #liberte-choix, .wt-home #comparaison-facile, .wt-home #gain-de-temps, .wt-home #maitrise-budget { scroll-margin-top: 120px; }
+  .wt-home .benefit-choice { padding-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 64px; }
+  .wt-home .benefit-choice .eyebrow { color: #b32172; margin-bottom: 20px; }
+  .wt-home .benefit-choice h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.18; letter-spacing: -.04em; }
+  .wt-home .benefit-choice .actions { justify-content: flex-start; margin-top: 30px; }
+  .wt-home .choice-reassurance { margin-top: 26px; font-size: 1rem; line-height: 1.65; font-weight: 600; }
+  .wt-home .choice-alternative { margin: 20px 0; color: var(--text-2); font-size: 1rem; font-style: italic; }
+  .wt-home .choice-alternative + .management-points { margin-top: 0; }
+  .wt-home .choice-alternative + .management-points dt { margin-top: 0; }
+  .wt-home .choice-points { margin: 26px 0 0; padding-left: 20px; color: var(--text-2); font-size: 1rem; line-height: 1.65; }
+  .wt-home .choice-points li + li { margin-top: 12px; }
+  .wt-home .choice-points li::marker { color: #c42981; }
+  .wt-home .management .actions { justify-content: flex-start; margin-top: 30px; }
 
-  .split { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; }
-  .split a {
-    position: relative; display: flex; align-items: flex-start;
-    min-height: 560px; text-decoration: none; color: var(--text); overflow: hidden;
-  }
-  .split img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .split a:first-child img { object-position: center 82%; }
-  .split a:last-child img { object-position: center 88%; }
-  .split-copy {
-    position: relative; z-index: 1; padding: 48px 44px 8px;
-    background: linear-gradient(to bottom, #fff 0%, rgba(255,255,255,0.96) 58%, rgba(255,255,255,0.45) 82%, rgba(255,255,255,0) 100%);
-    width: 100%;
-  }
-  .split-copy .kicker { color: #8d8d92; margin-bottom: 14px; }
-  .split-copy h2 {
-    color: var(--text); font-weight: 700;
-    font-size: clamp(2.35rem, 3.4vw, 3.15rem);
-    letter-spacing: -0.045em; line-height: 1.02; margin-bottom: 16px;
-  }
-  .split-copy p { max-width: 420px; color: #6e6e73; font-size: 1.05rem; line-height: 1.45; margin-bottom: 22px; }
-  .split-btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 12px 18px; border-radius: 980px;
-    font-size: 0.95rem; font-weight: 600; line-height: 1;
-  }
-  .split-btn svg { display: block; }
-  .split-btn-dark { background: #1c1c1e; color: #fff; }
-  .split-btn-line { background: #fff; color: var(--text); border: 1.5px solid rgba(0,0,0,0.16); }
+  /* Trainer benefits follow the same restrained presentation as the enterprise path. */
+  .wt-home .trainer-proof { padding-top: 112px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px 64px; }
+  .wt-home .trainer-proof--first { padding-top: 40px; }
+  .wt-home .trainer-proof .eyebrow { color: #b94f00; margin-bottom: 20px; }
+  .wt-home .trainer-proof h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.18; letter-spacing: -.04em; }
+  .wt-home .trainer-proof .choice-points li::marker { color: #b94f00; }
+  .wt-home .trainer-proof .actions { justify-content: flex-start; margin-top: 30px; }
+  .wt-home .trainer-proof--reverse .trainer-copy { grid-column: 2; grid-row: 1; }
+  .wt-home .trainer-proof--reverse .modele-visual { grid-column: 1; grid-row: 1; }
+  .wt-home .trainer-tariff-cards, .wt-home .trainer-tariff-note { grid-column: 1 / -1; }
+  .wt-home .trainer-tariff-cards .commission-label { display: block; color: var(--text-2); font-size: .875rem; font-weight: 400; line-height: 1.5; }
+  .wt-home .trainer-tariff-cards ul { margin: 0; padding-left: 18px; color: var(--text-2); font-size: 1rem; line-height: 1.65; }
+  .wt-home .trainer-tariff-cards li + li { margin-top: 8px; }
+  .wt-home .trainer-tariff-note { margin: -20px 0 0; color: var(--text-2); font-size: .9rem; line-height: 1.65; text-align: center; }
+  .wt-home .trainer-tariff-note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
-  .proof {
-    background: var(--white); color: var(--text);
-    min-height: 340px; display: flex; align-items: center;
-  }
-  .proof-inner {
-    width: min(980px, calc(100% - 48px));
-    margin: 0 auto; display: flex; align-items: stretch;
-    padding: 64px 0;
-  }
-  .proof-item { flex: 1; padding: 0 32px; }
-  .proof-item + .proof-item { border-left: 1px solid rgba(0,0,0,0.12); }
-  .proof-ico { width: 28px; height: 28px; margin-bottom: 14px; display: block; color: var(--text); }
-  .proof h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: -0.04em; line-height: 1; margin-bottom: 8px; color: var(--text); }
-  .proof p { color: var(--text-2); line-height: 1.4; max-width: 240px; }
-  .proof-line { white-space: nowrap; }
-  .proof-item:last-child p { max-width: none; }
+  /* Centralized management demonstrates the time-saving benefit. */
+  .wt-home .management { padding-top: 112px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 64px; }
+  .wt-home .management .eyebrow { color: #b32172; margin-bottom: 20px; }
+  .wt-home .management h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.18; letter-spacing: -.04em; }
+  .wt-home .management-lead { margin-top: 22px; color: var(--text-2); font-size: 1.05rem; line-height: 1.65; }
+  .wt-home .management-points { margin: 28px 0 0; }
+  .wt-home .management-points dt { margin-top: 22px; font-size: 1rem; font-weight: 700; line-height: 1.5; }
+  .wt-home .management .management-points dt, .wt-home #gestion-formateur .management-points dt, .wt-home .benefit-choice .management-points dt { font-size: calc(1rem + 2px); }
+  .wt-home .management-points dd { margin: 6px 0 0; color: var(--text-2); font-size: 1rem; line-height: 1.65; }
+  .wt-home .management .management-points dd, .wt-home #gestion-formateur .management-points dd { margin-top: 2px; }
+  .wt-home .benefit-choice .management-points ul { margin: 0; padding-left: 20px; }
+  .wt-home .benefit-choice .management-points li + li { margin-top: 6px; }
+  .wt-home .modele-heading .eyebrow { color: #b32172; margin-bottom: 20px; }
+  .wt-home .modele-heading > p:not(.eyebrow) { margin-top: 22px; color: var(--text-2); font-size: 1.05rem; line-height: 1.65; }
+  .wt-home[data-current-audience="entreprise"] .modele { padding-top: 112px; }
+  .wt-home .journey-actions { grid-column: 1 / -1; margin-top: 8px; text-align: center; }
+  .wt-home .journey-actions p { margin-top: 14px; color: var(--text-2); font-size: .9rem; line-height: 1.5; }
+  .wt-home .circuit-note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
-  .close {
-    background: #111113; color: var(--white); text-align: center; padding: 96px 24px;
-  }
-  .close .kicker { color: rgba(255,255,255,0.45); }
-  .close h2 { font-size: clamp(2rem, 4.5vw, 3.3rem); letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 14px; }
-  .close h2 em { font-style: normal; color: var(--rose); }
-  .close p { color: rgba(255,255,255,0.62); margin-bottom: 26px; }
+  /* Only the selected journey is displayed; all screenshots are retained. */
+  .wt-home .modele { padding-top: 56px; }
+  .wt-home .modele-heading { max-width: 850px; margin: 0 auto 64px; text-align: center; }
+  .wt-home .modele-heading h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.18; }
+  .wt-home .modele-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .wt-home .modele-copy { min-width: 0; }
+  .wt-home .modele-label { font-size: clamp(1.6rem, 2.5vw, 2rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.2; margin-bottom: 28px; }
+  .wt-home .modele-steps { display: flex; flex-direction: column; gap: 14px; }
+  .wt-home .modele-step { border: 1px solid var(--line); border-radius: 20px; background: #fff; overflow: hidden; }
+  .wt-home .modele-step[open] { border-color: rgba(254,54,170,.3); background: #fffafd; }
+  .wt-home .modele-formateurs .modele-step[open] { border-color: rgba(253,127,8,.3); background: #fffcf8; }
+  .wt-home .modele-step summary { display: flex; gap: 14px; align-items: center; padding: 22px 20px; list-style: none; cursor: pointer; color: var(--text-2); }
+  .wt-home .modele-step summary::-webkit-details-marker { display: none; }
+  .wt-home .modele-step summary:focus-visible { outline: 3px solid var(--rose); outline-offset: -4px; border-radius: 18px; }
+  .wt-home .modele-step[open] summary, .wt-home .modele-step summary:hover { color: var(--text); }
+  .wt-home .modele-step[open] summary { padding-bottom: 12px; }
+  .wt-home .modele-step h4 { flex: 1; font-size: calc(1.05rem + 2px); font-weight: 700; line-height: 1.4; letter-spacing: -.02em; }
+  .wt-home .modele-ico { display: grid; place-items: center; flex-shrink: 0; color: inherit; }
+  .wt-home .modele-ico svg { width: 22px; height: 22px; display: block; }
+  .wt-home .modele-step[open] .modele-ico { color: #c42981; }
+  .wt-home .modele-formateurs .modele-step[open] .modele-ico { color: #ba5908; }
+  .wt-home .modele-chevron { width: 16px; height: 16px; flex-shrink: 0; transition: transform .25s; }
+  .wt-home .modele-step[open] .modele-chevron { transform: rotate(180deg); }
+  .wt-home .modele-step p { padding: 0 24px 24px 56px; color: var(--text-2); font-size: 1rem; line-height: 1.65; animation: modeleFade .3s ease both; }
+  .wt-home .modele-step ul { margin: 0 24px 24px 56px; padding-left: 0; list-style: disc outside; color: var(--text-2); font-size: 1rem; line-height: 1.65; }
+  .wt-home .modele-step li + li { margin-top: 8px; }
+  .wt-home .modele-visual { min-width: 0; container-type: inline-size; }
+  .wt-home .modele-frame { padding: 36px 26px 26px; border-radius: var(--radius); background: linear-gradient(135deg, #ffe3f2 0%, #fff0ef 48%, #ffe3c7 100%); }
+  .wt-home .modele-visual img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border: 0; border-radius: 16px; box-shadow: none; }
+  .wt-home .modele-visual img[hidden] { display: none; }
+  .wt-home #modele-entreprises-selectionner, .wt-home #modele-entreprises-contractualiser { aspect-ratio: auto; background: transparent; }
+  .wt-home .modele-visual img.modele-documents { background: transparent; }
+  .wt-home .modele-visual figcaption { margin-top: 14px; text-align: center; font-size: clamp(.75rem, 2.3cqw, .875rem); font-style: italic; line-height: 1.45; color: var(--text-2); }
+  .wt-home .modele-frame:has(img[data-composed]:not([hidden])) { padding: 0; background: transparent; }
+  .wt-home .modele-visual.modele-visual--trainer .modele-frame { position: relative; aspect-ratio: 4 / 3; padding: 0; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, rgba(253,54,170,.5), rgba(253,127,8,.5)); }
+  .wt-home .modele-visual.modele-visual--trainer img { position: absolute; top: 6.5%; left: 4%; width: 92%; height: 81%; aspect-ratio: auto; object-fit: contain; border-radius: 16px; box-shadow: 0 14px 28px rgba(48,17,5,.3); }
+  .wt-home .modele-entreprises .modele-visual, .wt-home .modele-formateurs .modele-visual { grid-column: 1; grid-row: 1; }
+  .wt-home .modele-entreprises .modele-copy, .wt-home .modele-formateurs .modele-copy { grid-column: 2; grid-row: 1; }
+  @keyframes modeleFade { from { opacity: 0; } to { opacity: 1; } }
 
-  @media (max-width: 860px) {
-    .board { padding-left: 20px; padding-right: 20px; }
-    .board-fit { height: auto; container-type: normal; }
-    .board-stage {
-      position: relative; width: auto; height: auto; transform: none;
-      display: flex; flex-direction: column; gap: 14px;
-    }
-    .board-title { position: static; width: auto; text-align: center; font-size: clamp(1.15rem, 4.6vw, 2.2rem); }
-    .float { position: static; width: auto; height: auto; }
-    .split, .proof-inner { display: block; }
-    .proof-item { padding: 22px 0; }
-    .proof-item + .proof-item { border-left: none; border-top: 1px solid rgba(0,0,0,0.12); }
-    .split a { min-height: 380px; }
+  /* Evaluation follows management, before the enterprise budget benefit. */
+  .wt-home .modele-shared { margin-top: 88px; padding: 28px 32px; background: var(--white); border-radius: 24px; box-shadow: 0 4px 24px rgba(29,29,31,.06); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); align-items: center; gap: 32px; }
+  .wt-home .evaluation-copy { border-right: 1px solid #e1e2e8; padding-right: 40px; }
+  .wt-home .evaluation-figure { width: 100%; min-width: 0; justify-self: stretch; }
+  .wt-home .modele-evaluation { width: 100%; height: auto; }
+  .wt-home .modele-shared h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -.025em; margin-bottom: 12px; line-height: 1.3; }
+  .wt-home .modele-shared p { color: var(--text-2); font-size: 1rem; line-height: 1.65; }
+  .wt-home .evaluation-list { margin: 18px 0 0; padding-left: 20px; color: var(--text-2); font-size: 1rem; line-height: 1.65; }
+  .wt-home .evaluation-list li + li { margin-top: 8px; }
+  .wt-home .quality-section { margin-top: 40px; }
+  .wt-home .quality-section > .eyebrow { color: #b94f00; margin-bottom: 20px; }
+  .wt-home .quality { display: grid; grid-template-columns: 72px minmax(0, 1fr) 164px; align-items: center; gap: 28px; padding: 36px 32px; background: #f8f8fa; border: 1px solid var(--line); border-radius: 24px; }
+  .wt-home .quality-logo { width: 72px; height: 72px; border-radius: 16px; overflow: hidden; display: grid; place-items: center; padding: 8px; background: #fff; }
+  .wt-home .quality-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .wt-home .quality .eyebrow { color: var(--text-2); margin-bottom: 10px; }
+  .wt-home .quality h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -.025em; line-height: 1.3; margin-bottom: 12px; }
+  .wt-home .quality p { font-size: 1rem; line-height: 1.65; color: var(--text-2); }
+  .wt-home .quality-points { margin: 0; padding-left: 18px; color: var(--text-2); font-size: 1rem; line-height: 1.65; }
+  .wt-home .quality-points li + li { margin-top: 8px; }
+  .wt-home .quality-cert img { width: 164px; max-height: 68px; object-fit: contain; }
+  .wt-home .quality-cert p { font-size: .75rem; line-height: 1.45; margin-top: 12px; }
+
+  /* Common benefits, then the audience's FAQ and final action. */
+  .wt-home .circuit { margin-top: 112px; }
+  .wt-home .circuit-heading { max-width: 850px; margin: 0 auto 44px; text-align: center; }
+  .wt-home .circuit-heading .eyebrow { margin: 0 0 20px; color: #b32172; }
+  .wt-home .circuit h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: -.04em; font-weight: 700; line-height: 1.18; }
+  .wt-home .circuit-heading p { margin-top: 20px; color: var(--text-2); font-size: 1.05rem; line-height: 1.65; }
+  .wt-home .circuit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .wt-home .circuit-card { padding: 32px; border: 1px solid var(--line); border-radius: 24px; }
+  .wt-home .circuit-card:nth-child(1) { background: #fff7fc; }
+  .wt-home .circuit-card:nth-child(2) { background: #fff9f3; }
+  .wt-home .circuit-card:nth-child(3) { background: #fafafa; }
+  .wt-home .circuit-value { display: block; min-height: 58px; color: #c42981; font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 700; letter-spacing: -.045em; line-height: 1.2; }
+  .wt-home .circuit-card:nth-child(2) .circuit-value { color: #b94f00; }
+  .wt-home .circuit-value svg { width: 44px; height: 44px; }
+  .wt-home .circuit-value sup { font-size: .5em; vertical-align: super; }
+  .wt-home .circuit-card h3 { margin-top: 20px; margin-bottom: 14px; font-size: 1.2rem; font-weight: 700; letter-spacing: -.025em; line-height: 1.3; }
+  .wt-home .circuit-card p { color: var(--text-2); font-size: 1rem; line-height: 1.65; }
+  .wt-home .circuit-note { margin-top: 24px; color: var(--text-2); font-size: .875rem; line-height: 1.6; text-align: center; }
+  .wt-home .wt-site-faq { margin-top: 112px; padding: 0 24px; }
+  .wt-home .close { margin-top: 112px; padding: 68px 48px; background: linear-gradient(135deg, #fef3fa, #fff6ed); text-align: center; border-radius: var(--radius); }
+  .wt-home .close h2 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.15; max-width: 820px; margin: 0 auto; }
+  .wt-home .close .actions { margin-top: 32px; }
+
+  @media (max-width: 900px) {
+    .wt-home .hero-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
+    .wt-home .modele-block, .wt-home .management, .wt-home .benefit-choice, .wt-home .trainer-proof { gap: 32px; }
+    .wt-home .quality { grid-template-columns: 64px minmax(0, 1fr); }
+    .wt-home .quality-logo { width: 64px; height: 64px; }
+    .wt-home .quality-cert { grid-column: 2; max-width: 260px; }
+  }
+  @media (max-width: 720px) {
+    .wt-home { padding-bottom: 72px; }
+    .wt-home .wrap { width: calc(100% - 40px); }
+    .wt-home .hero { padding: 28px 20px 40px; }
+    .wt-home .product-intro { font-size: 1.125rem; }
+    .wt-home .audience-switch { margin: 0 auto 44px; }
+    .wt-home .circuit { margin-top: 80px; }
+    .wt-home .circuit-heading { margin-bottom: 32px; }
+    .wt-home .circuit-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .wt-home .circuit-card { padding: 28px; }
+    .wt-home .hero h1 { font-size: clamp(2.1rem, 7.8vw, 3.1rem); line-height: 1.1; margin-bottom: 24px; }
+    .wt-home .hero h1 .hero-line2 { margin-top: 8px; }
+    .wt-home .hero .lead { font-size: 1.05rem; }
+    .wt-home .hero .hero-note { font-size: .875rem; }
+    .wt-home .modele { padding-top: 40px; }
+    .wt-home .benefit-choice { padding-top: 32px; grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .wt-home .management { padding-top: 80px; grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .wt-home .trainer-proof { padding-top: 80px; grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .wt-home .trainer-proof--first { padding-top: 32px; }
+    .wt-home .trainer-proof--reverse .trainer-copy, .wt-home .trainer-proof--reverse .modele-visual { grid-column: auto; grid-row: auto; }
+    .wt-home .trainer-tariff-note { margin-top: -12px; }
+    .wt-home .hero-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; max-width: 440px; margin-top: 24px; }
+    .wt-home .hero-benefits a { font-size: 1rem; }
+    .wt-home[data-current-audience="entreprise"] .modele { padding-top: 80px; }
+    .wt-home .modele-heading { margin-bottom: 44px; }
+    .wt-home .modele-block { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .wt-home .modele-entreprises .modele-copy, .wt-home .modele-entreprises .modele-visual, .wt-home .modele-formateurs .modele-copy, .wt-home .modele-formateurs .modele-visual { grid-column: auto; grid-row: auto; }
+    .wt-home .modele-label { margin-bottom: 24px; }
+    .wt-home .modele-step summary { padding: 20px 16px; gap: 12px; }
+    .wt-home .modele-step p { padding: 0 18px 22px 50px; }
+    .wt-home .modele-step ul { margin: 0 18px 22px 50px; }
+    .wt-home .modele-frame { padding: 26px 18px 22px; }
+    .wt-home .modele-shared { margin-top: 64px; grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 24px; }
+    .wt-home .evaluation-copy { border-right: 0; padding-right: 0; }
+    .wt-home .quality-section { margin-top: 32px; }
+    .wt-home .quality { display: block; padding: 28px 24px; }
+    .wt-home .quality-logo { margin-bottom: 24px; }
+    .wt-home .quality-cert { margin-top: 28px; }
+    .wt-home .wt-site-faq { margin-top: 80px; padding: 0 20px; }
+    .wt-home .close { margin-top: 80px; padding: 48px 26px; }
+    .wt-home .close h2 { font-size: 2rem; }
+  }
+  @media (max-width: 480px) {
+    .wt-home .actions { max-width: 420px; margin-inline: auto; }
+    .wt-home .actions .btn { width: 100%; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .float { transform: none !important; }
+    .wt-home .btn:hover { transform: none; }
+    .wt-home .modele-step p { animation: none; }
+    .wt-home .modele-chevron, .wt-home .audience-choice { transition: none; }
   }
 </style>
 
-<section class="hero">
-  <div class="hero-inner">
-    <p class="kicker">La formation, en direct</p>
-    <h1>L'entreprise <em>paie moins</em>.<br>Le formateur <em>gagne plus</em>.</h1>
-    <p class="hero-sub">Moins d'intermédiaires. Des prix plus justes.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-dark" href="/intervenants">Je suis formateur</a>
-      <a class="btn btn-line" href="/entreprises">Je suis entreprise</a>
-    </div>
-  </div>
-</section>
-
-<section class="board">
-  <div class="board-fit">
-  <div class="board-stage">
-    <h2 class="board-title">Tout ce qu'il faut. Rien de plus.</h2>
-    <article class="card float c-annonce" data-drift="-10">
-      <div class="card-top">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="#86868b" stroke-width="1.3"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3" stroke="#86868b" stroke-width="1.2" stroke-linecap="round"/></svg>
-        <p class="tag">Annonce</p>
+<main class="wt-home" data-current-audience="entreprise">
+  <section class="hero" aria-labelledby="home-title">
+    <div class="hero-inner">
+      <div class="audience-switch" role="group" aria-label="Vous êtes">
+        <button class="audience-choice" type="button" data-audience-choice="entreprise" aria-pressed="true" aria-controls="hero-entreprise liberte-choix comparaison-facile gain-de-temps maitrise-budget faq-entreprise close-entreprise">Entreprise</button>
+        <button class="audience-choice" type="button" data-audience-choice="formateur" aria-pressed="false" aria-controls="hero-formateur missions-formateur tarifs-formateur gestion-formateur cadre-qualiopi faq-formateur close-formateur">Formateur</button>
       </div>
-      <h3>Entretiens managériaux</h3>
-      <p>Faire mener un entretien difficile, sans recette toute faite.</p>
-      <div class="pills"><span class="pill">12 managers</span><span class="pill">2 jours</span><span class="pill">Nantes ou distanciel</span></div>
-    </article>
-    <article class="card float c-mgmt" data-drift="18">
-      <div class="mgmt">
-        <img class="thumb" src="/images/embeds/management-equipe.jpg" alt="">
-        <div>
-          <p class="tag">Formation</p>
-          <h3>Management d'équipe</h3>
-          <p>2 jours · Présentiel</p>
-          <div class="sum">1 680 €</div>
+      <h1 id="home-title"><span data-hero-title>Achetez et gérez</span> <span class="hero-line2 gradient" data-hero-accent>vos formations, simplement.</span></h1>
+      <div id="hero-entreprise" data-audience="entreprise">
+        <ul class="hero-benefits" aria-label="Les quatre bénéfices pour votre entreprise">
+          <li><a href="#liberte-choix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 21v-2a6 6 0 0 1 11-3M16 11l2 2 4-5"/></svg><span>Liberté de choix</span></a></li>
+          <li><a href="#comparaison-facile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/><path d="M6 9h1M6 13h1m10-4h1m-1 4h1"/></svg><span>Comparaison facile</span></a></li>
+          <li><a href="#gain-de-temps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Gain de temps</span></a></li>
+          <li><a href="#maitrise-budget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15V8M20 12h-5v4h5"/></svg><span>Maîtrise du budget</span></a></li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-rose" href="/trouver-une-formation">Décrivez votre besoin</a>
+          <a class="btn btn-line" href="https://app.whotrain.com/public/catalog">Trouver un formateur</a>
+        </div>
+        <p class="hero-note">Accès entreprise gratuit, sans abonnement.</p>
+      </div>
+      <div id="hero-formateur" data-audience="formateur" hidden>
+        <ul class="hero-benefits" aria-label="Les quatre bénéfices pour les formateurs">
+          <li><a href="#missions-formateur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a20 20 0 0 0 18 0M12 12v3"/></svg><span>Missions en direct</span></a></li>
+          <li><a href="#tarifs-formateur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15V8M20 12h-5v4h5"/></svg><span>Vos propres tarifs</span></a></li>
+          <li><a href="#gestion-formateur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Gain de temps</span></a></li>
+          <li><a href="#cadre-qualiopi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z"/><path d="m8 12 3 3 5-6"/></svg><span>Cadre Qualiopi</span></a></li>
+        </ul>
+        <div class="actions"><a class="btn btn-orange" href="https://app.whotrain.com/register">Créer mon profil</a></div>
+        <p class="hero-note">Profil gratuit, sans abonnement. Commission uniquement à la mission.</p>
+      </div>
+      <noscript><p class="no-script">Vous êtes formateur ? <a href="/intervenants">Découvrez votre parcours</a>.</p></noscript>
+    </div>
+  </section>
+
+  <section class="benefit-choice wrap" id="liberte-choix" data-audience="entreprise" aria-labelledby="choice-title">
+    <div>
+      <p class="eyebrow">LIBERTÉ DE CHOIX</p>
+      <h2 id="choice-title">Choisissez le formateur qui va concevoir et animer votre formation.</h2>
+      <dl class="management-points">
+        <dt>Décrivez votre projet et faites votre choix.</dt>
+        <dd>
+          <ul>
+            <li>Recevez des propositions et devis de formateurs compétents.</li>
+            <li>Échangez avec eux pour affiner leurs propositions.</li>
+          </ul>
+        </dd>
+      </dl>
+      <p class="choice-alternative">ou</p>
+      <dl class="management-points">
+        <dt>Trouvez votre intervenant avec le moteur de recherche</dt>
+        <dd>
+          <ul>
+            <li>Sélectionnez les formateurs ou les formations qui vous conviennent.</li>
+            <li>Contactez directement les intervenants.</li>
+          </ul>
+        </dd>
+      </dl>
+      <p class="choice-reassurance">Des centaines de formateurs accessibles, avec un seul fournisseur à référencer.</p>
+      <div class="actions">
+        <a class="btn btn-rose" href="/trouver-une-formation">Décrivez votre besoin</a>
+        <a class="btn btn-line" href="https://app.whotrain.com/public/catalog">Trouver un formateur</a>
+      </div>
+    </div>
+    <figure class="modele-visual">
+      <div class="modele-frame">
+      <img src="/images/modele/entreprises-liberte-choix-fond-v3.png" alt="Profils de formateurs avec compétences, localisation et évaluations sur un fond rose et orange" data-composed width="800" height="600" loading="lazy">
+      </div>
+      <figcaption>Explorez les profils et choisissez votre interlocuteur.</figcaption>
+    </figure>
+  </section>
+
+  <section class="modele wrap" id="comparaison-facile" data-audience="entreprise" aria-labelledby="modele-title">
+    <div class="modele-heading">
+      <p class="eyebrow" data-audience="entreprise">COMPARAISON FACILE</p>
+      <h2 id="modele-title">Comparez les programmes, les devis et les profils.</h2>
+      <p data-audience="entreprise">Échangez directement avec les formateurs pour préciser leurs propositions, puis choisissez celle qui correspond à votre besoin.</p>
+    </div>
+    <div class="modele-block modele-entreprises" id="journey-entreprise" data-audience="entreprise" data-modele-group aria-labelledby="modele-entreprises-title">
+      <div class="modele-copy"><h3 class="sr-only" id="modele-entreprises-title">Pour les entreprises</h3>
+        <div class="modele-steps">
+          <details class="modele-step" name="modele-entreprises" data-preview="modele-entreprises-publier" open>
+            <summary aria-controls="modele-entreprises-publier"><span class="modele-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8m-8 4h5"/></svg>
+          </span><h4>Précisez votre besoin</h4><svg class="modele-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <ul>
+              <li>Compétences attendues, public, format et dates souhaitées.</li>
+              <li>Notre IA vous aide à bien qualifier votre demande.</li>
+            </ul>
+          </details>
+          <details class="modele-step" name="modele-entreprises" data-preview="modele-entreprises-selectionner">
+            <summary aria-controls="modele-entreprises-selectionner"><span class="modele-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+          </span><h4>Comparez les propositions</h4><svg class="modele-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <ul>
+              <li>Vous recevez des propositions claires : programmes, devis et profils des formateurs.</li>
+              <li>Affinez directement avec eux via notre messagerie.</li>
+            </ul>
+          </details>
+          <details class="modele-step" name="modele-entreprises" data-preview="modele-entreprises-contractualiser">
+            <summary aria-controls="modele-entreprises-contractualiser"><span class="modele-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/><path d="m8 13 2.5 2.5L16 10"/></svg>
+          </span><h4>Validez et gérez vos sessions</h4><svg class="modele-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <ul>
+              <li>Choisissez parmi les dates proposées par le formateur.</li>
+              <li>Saisissez ou importez vos participants.</li>
+              <li>Précisez le lieu ou le lien de visioconférence.</li>
+            </ul>
+          </details>
         </div>
       </div>
-    </article>
-    <article class="card float c-marc" data-drift="-12">
-      <div class="who">
-        <img class="portrait" src="/images/embeds/marc-d.jpg" alt="">
-        <div>
-          <p class="tag">Formateur</p>
-          <h3>Marc D.</h3>
-          <p>Management · Lyon</p>
+      <figure class="modele-visual">
+        <div class="modele-frame">
+        <img id="modele-entreprises-publier" src="/images/modele/entreprises-preciser-besoin-fond-v2.png" alt="Dialogue pour préciser un besoin de formation sur un fond rose et orange" data-caption="Précisez votre besoin de formation" data-composed width="800" height="600">
+        <img id="modele-entreprises-selectionner" src="/images/modele/entreprises-comparer-propositions-fond-v3.png" alt="Choix de prestation : trois propositions de formation avec durée et statut sur un fond rose et orange" data-caption="Comparez les propositions des formateurs" data-composed width="800" height="600" hidden>
+        <img id="modele-entreprises-contractualiser" src="/images/modele/entreprises-confirmer-choix-v2.png" alt="Fiche d’une session de formation avec dates, horaires, lieu et participants sur un fond rose et orange" data-caption="Organisez vos sessions sur la plateforme" data-composed width="800" height="600" hidden>
         </div>
-      </div>
-      <p class="day">840 € / jour</p>
-    </article>
-    <article class="card map-card float c-map" data-drift="22">
-      <div class="map-search">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.2" stroke="#86868b" stroke-width="1.3"/><path d="M9.2 9.2L12 12" stroke="#86868b" stroke-width="1.3" stroke-linecap="round"/></svg>
-        <span>Type : Formation</span>
-        <span>Secteur : BTP</span>
-      </div>
-      <img src="/images/embeds/carte-france.png" alt="Carte de France, formateurs disponibles">
-    </article>
-    <article class="card float c-session" data-drift="-14">
-      <div class="session-top">
-        <div>
-          <h3>Formation Management cadre</h3>
-          <p>Formation · Distanciel</p>
+        <figcaption>Précisez votre besoin de formation</figcaption>
+      </figure>
+      <div class="journey-actions">
+        <div class="actions">
+          <a class="btn btn-rose" href="/trouver-une-formation">Décrivez votre besoin</a>
+          <a class="btn btn-line" href="https://app.whotrain.com/public/catalog">Trouver un formateur</a>
         </div>
-        <span class="badge">1 session</span>
+        <p>Commencez votre recherche sans créer de compte.</p>
       </div>
-      <p class="who-line">Prestataire <strong>Stéphanie Poirreau</strong></p>
-      <div class="stat-row">
-        <span class="stat"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><rect x="1.4" y="2.3" width="9.2" height="8" rx="1.3" stroke="currentColor" stroke-width="1.1"/><path d="M1.4 5h9.2M4 1.3v1.8M8 1.3v1.8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>0 à venir</span>
-        <span class="stat"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M7.1 2.1 9.9 4.9 4.2 10.6 1.4 10.7 1.5 7.9 7.1 2.1z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>0 en création</span>
-        <span class="stat"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.3" stroke="currentColor" stroke-width="1.1"/><path d="M3.7 6.1 5.2 7.6 8.3 4.6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>1 terminée</span>
-        <span class="stat"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.3 1.6h5.4M3.3 10.4h5.4M3.7 1.6c0 2.1 1.1 2.7 2.3 3.9-1.2 1.2-2.3 1.8-2.3 3.9M8.3 1.6c0 2.1-1.1 2.7-2.3 3.9 1.2 1.2 2.3 1.8 2.3 3.9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>3 jours</span>
-      </div>
-      <div class="meta-row">
-        <span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10.6S9.2 7.8 9.2 5.2A3.2 3.2 0 0 0 2.8 5.2C2.8 7.8 6 10.6 6 10.6z" stroke="currentColor" stroke-width="1.1"/><circle cx="6" cy="5.1" r="1" stroke="currentColor" stroke-width="1.1"/></svg>La Rochelle</span>
-        <span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 1.5h4.1L9.5 3.9V10.5H3V1.5z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M7 1.6V4h2.3M4.2 6.2h3.4M4.2 8h2.2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>3 600 € HT</span>
-        <span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><rect x="1.4" y="2.3" width="9.2" height="8" rx="1.3" stroke="currentColor" stroke-width="1.1"/><path d="M1.4 5h9.2M4 1.3v1.8M8 1.3v1.8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>4 320 € TTC</span>
-        <span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><rect x="1.4" y="2.3" width="9.2" height="8" rx="1.3" stroke="currentColor" stroke-width="1.1"/><path d="M1.4 5h9.2M4 1.3v1.8M8 1.3v1.8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>05/11/2025</span>
-      </div>
-      <div class="session-go"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7h9M8.2 3.8 11.5 7 8.2 10.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Voir le détail</span></div>
-    </article>
-    <article class="card float c-msg" data-drift="20">
-      <div class="card-top">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3.5h10v7H8.2L5 13V10.5H3v-7z" stroke="#FE36AA" stroke-width="1.3" stroke-linejoin="round"/></svg>
-        <p class="tag">Messagerie</p>
-      </div>
-      <div class="bubble"><em>L'entreprise</em>On confirme les 14 et 15 juin, 12 managers.</div>
-      <div class="bubble mine"><em>Vous</em>C'est noté. La convention part à la signature.</div>
-    </article>
-    <article class="card float c-eval" data-drift="-12">
-      <div class="eval-top">Évaluations <span aria-hidden="true">⋮</span></div>
-      <p class="tag">Note de satisfaction</p>
-      <div class="score"><span class="stars">★★★★★</span><b>4,6/5</b><span>Très bien</span></div>
-      <span class="more">Voir les résultats</span>
-    </article>
-  </div>
-  </div>
-</section>
+    </div>
 
-<section class="split">
-  <a href="/entreprises">
-    <img src="/images/embeds/ecran3-entreprises.jpg" alt="">
-    <div class="split-copy">
-      <p class="kicker">Pour les entreprises</p>
-      <h2>Vous cherchez<br>une formation ?</h2>
-      <p>Trouvez les bons formateurs.<br>Comparez.<br>Choisissez librement.</p>
-      <span class="split-btn split-btn-dark">Pour les entreprises <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </div>
-  </a>
-  <a href="/intervenants">
-    <img src="/images/embeds/ecran3-formateurs.jpg" alt="">
-    <div class="split-copy">
-      <p class="kicker">Pour les formateurs</p>
-      <h2>Vous êtes<br>formateur ?</h2>
-      <p>Trouvez vos clients.<br>Travaillez en direct.<br>Nous nous occupons du reste.<br>Cadre Qualiopi assuré par MC Consulting.</p>
-      <span class="split-btn split-btn-line">Pour les formateurs <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </div>
-  </a>
-</section>
+  </section>
 
-<section class="proof">
-  <div class="proof-inner">
-    <div class="proof-item">
-      <svg class="proof-ico" viewBox="0 0 28 28" fill="none" aria-hidden="true"><ellipse cx="14" cy="8" rx="8" ry="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M6 8v5c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V8" stroke="currentColor" stroke-width="1.6"/><path d="M6 13v5c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2v-5" stroke="currentColor" stroke-width="1.6"/></svg>
-      <h3>−30 %</h3>
-      <p>en moyenne pour l'entreprise</p>
+  <section class="trainer-proof trainer-proof--first trainer-proof--reverse wrap" id="missions-formateur" data-audience="formateur" hidden aria-labelledby="trainer-missions-title">
+    <div class="trainer-copy">
+      <p class="eyebrow">MISSIONS EN DIRECT</p>
+      <h2 id="trainer-missions-title">Travaillez en direct avec les entreprises.</h2>
+      <p class="management-lead">Présentez vos formations, prospectez, invitez vos propres clients ou répondez aux besoins publiés.</p>
+      <ul class="choice-points">
+        <li>Prospection : envoyez vos propositions et devis à vos prospects.</li>
+        <li>Travaillez avec vos clients dans un cadre Qualiopi.</li>
+        <li>Répondez directement à des offres.</li>
+      </ul>
+      <div class="actions"><a class="btn btn-orange" href="https://app.whotrain.com/register">Créer mon profil</a></div>
     </div>
-    <div class="proof-item">
-      <svg class="proof-ico" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="9" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 22.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <h3>+30 à +50 %</h3>
-      <p>de rémunération pour le formateur</p>
-    </div>
-    <div class="proof-item">
-      <svg class="proof-ico" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 4.5l7.5 3v6.2c0 4.6-3.1 8.2-7.5 9.8-4.4-1.6-7.5-5.2-7.5-9.8V7.5L14 4.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10.5 14.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <h3>Qualiopi</h3>
-      <p><span class="proof-line">sans complexité supplémentaire.</span> Cadre porté par MC Consulting, organisme certifié.</p>
-    </div>
-  </div>
-</section>
+    <figure class="modele-visual">
+      <div class="modele-frame">
+      <img id="modele-formateurs-postuler" src="/images/modele/formateurs-proposition-formation.png" alt="Proposition de formation avec dates et tarification envoyée directement à une entreprise, sur un fond rose et orange" data-caption="Envoyez vos propositions directement aux entreprises" data-composed width="800" height="600" loading="lazy">
+      </div>
+      <figcaption>Envoyez vos propositions directement aux entreprises.</figcaption>
+    </figure>
+  </section>
 
-<section class="close">
-  <p class="kicker">Notre conviction</p>
-  <h2>La formation ne coûte pas cher.<br><em>C'est son modèle qui l'est.</em></h2>
-  <p>Moins d'intermédiaires. Des prix plus justes.</p>
-  <a class="btn btn-rose" href="https://app.whotrain.com/register" target="_blank" rel="noopener">Rejoindre Whotrain →</a>
-</section>
+  <section class="trainer-proof wrap" id="tarifs-formateur" data-audience="formateur" hidden aria-labelledby="trainer-prices-title">
+    <div class="trainer-copy">
+      <p class="eyebrow">VOS PROPRES TARIFS</p>
+      <h2 id="trainer-prices-title">Fixez votre prix. Construisez votre proposition.</h2>
+      <ul class="choice-points">
+        <li>Votre programme et vos modalités d’intervention.</li>
+        <li>Votre Tarif</li>
+        <li>Votre relation avec le client.</li>
+      </ul>
+      <div class="actions"><a class="btn btn-orange" href="https://app.whotrain.com/register">Créer mon profil</a></div>
+    </div>
+    <figure class="modele-visual">
+      <div class="modele-frame">
+      <img id="modele-formateurs-choisi" src="/images/modele/formateurs-proposition-tarif.png" alt="Échange avec une entreprise dans la messagerie : envoi d’un programme et d’un devis de formation, sur un fond rose et orange" data-caption="Partagez votre programme et votre devis directement avec l’entreprise" data-composed width="800" height="600" loading="lazy">
+      </div>
+      <figcaption>Partagez votre programme et votre devis directement avec l’entreprise.</figcaption>
+    </figure>
+    <div class="circuit-grid trainer-tariff-cards" aria-label="Les frais pour vos missions de formation">
+      <article class="circuit-card">
+        <strong class="circuit-value">0 €</strong>
+        <h3>D’inscription et d’abonnement</h3>
+        <ul>
+          <li>Créez votre profil et présentez vos formations.</li>
+          <li>Une commission s’applique uniquement lorsqu’une mission est réalisée.</li>
+        </ul>
+      </article>
+      <article class="circuit-card">
+        <strong class="circuit-value">10 %</strong>
+        <small class="commission-label">de commission par prestation</small>
+        <h3>Vous invitez votre client</h3>
+        <ul>
+          <li>Travaillez avec vos clients dans un cadre Qualiopi.</li>
+          <li>Gérez toutes vos formations.</li>
+        </ul>
+      </article>
+      <article class="circuit-card">
+        <strong class="circuit-value">20 %</strong>
+        <small class="commission-label">de commission par prestation</small>
+        <h3>Mission trouvée sur Whotrain</h3>
+        <ul>
+          <li>Répondez à des offres et signez de nouvelles missions.</li>
+          <li>Gérez toute l’administration de vos formations.</li>
+        </ul>
+      </article>
+    </div>
+    <p class="trainer-tariff-note">Pour le coaching et les conférences, la commission est de 10 %. Retrouvez les conditions sur la <a href="/tarifs">page Tarifs</a>.</p>
+  </section>
+
+  <section class="trainer-proof trainer-proof--reverse wrap" id="gestion-formateur" data-audience="formateur" hidden aria-labelledby="trainer-management-title">
+    <div class="trainer-copy">
+      <p class="eyebrow">GAIN DE TEMPS</p>
+      <h2 id="trainer-management-title">Centralisez le suivi de vos formations.</h2>
+      <dl class="management-points">
+        <dt>Contrats</dt>
+        <dd>Les conventions de vos formations sont générées et signées électroniquement.</dd>
+        <dt>Feuilles de présence</dt>
+        <dd>Suivez les émargements des participants et retrouvez les signatures et horodatages de chaque session.</dd>
+        <dt>Évaluations</dt>
+        <dd>Consultez ou téléchargez les résultats des questionnaires de satisfaction et d’évaluation des compétences pour chacune de vos formations.</dd>
+        <dt>Facturation</dt>
+        <dd>Retrouvez vos devis et les documents de facturation de chaque mission au même endroit, et téléchargez-les pour votre suivi.</dd>
+      </dl>
+      <div class="actions"><a class="btn btn-orange" href="https://app.whotrain.com/register">Créer mon profil</a></div>
+    </div>
+    <figure class="modele-visual">
+      <div class="modele-frame">
+      <img id="modele-formateurs-former" src="/images/modele/formateurs-documents-centralises-v2.png" alt="Documents du formateur centralisés : programmes et devis, bon de commande, feuilles d’émargement, évaluations, attestations et BPF, sur un fond rose et orange" data-caption="Les documents de vos formations, réunis dans votre espace" data-composed width="1448" height="1086" loading="lazy">
+      </div>
+      <figcaption>Les documents de vos formations, réunis dans votre espace.</figcaption>
+    </figure>
+  </section>
+
+  <section class="management wrap" id="gain-de-temps" data-audience="entreprise" aria-labelledby="management-title">
+    <div>
+      <p class="eyebrow">GAIN DE TEMPS</p>
+      <h2 id="management-title">Retrouvez toute la gestion au même endroit.</h2>
+      <dl class="management-points">
+        <dt>Contrats</dt>
+        <dd>Vos conventions de formation sont signées électroniquement.</dd>
+        <dt>Feuilles de présence</dt>
+        <dd>Retrouvez les émargements des participants pour chaque session.</dd>
+        <dt>Évaluations</dt>
+        <dd>Consultez les résultats de questionnaires de satisfaction et d'évaluation des compétences en un seul endroit ou téléchargez-les.</dd>
+        <dt>Centralisez la facturation</dt>
+        <dd>Facturation électronique et possibilité de télécharger vos devis et factures par entité quand il y en a plusieurs (calcul au prorata).</dd>
+      </dl>
+      <div class="actions"><a class="btn btn-line" href="https://app.whotrain.com/register">Créer mon espace entreprise</a></div>
+    </div>
+    <figure class="modele-visual">
+      <div class="modele-frame">
+      <img src="/images/modele/entreprises-gestion-centralisee-fond-v3.png" alt="Documents centralisés : programmes et devis, conventions, feuilles d’émargement, évaluations, attestations et factures" data-composed width="800" height="600" loading="lazy">
+      </div>
+      <figcaption>Les documents de vos formations, réunis dans votre espace.</figcaption>
+    </figure>
+  </section>
+
+    <aside class="modele-shared wrap" aria-label="Évaluation des formations">
+      <div class="evaluation-copy">
+        <h3 data-evaluation-title>Suivez les retours des participants.</h3>
+        <p data-evaluation-description>Retrouvez les évaluations de chaque session dans votre espace.</p>
+        <ul class="evaluation-list" data-audience="entreprise">
+          <li>Auto-positionnement préformatif</li>
+          <li>Évaluation des compétences à chaud</li>
+          <li>Évaluation des compétences à 3 mois</li>
+          <li>Évaluation par le manager (1 mois)</li>
+          <li>Évaluation de la satisfaction</li>
+        </ul>
+      </div>
+      <figure class="evaluation-figure"><img class="modele-evaluation" src="/images/modele/evaluations-competences-800.png" alt="Tableau de bord d’évaluation des compétences : bonnes réponses, participation et résultats par connaissance et compétence" width="800" height="400" loading="lazy"></figure>
+    </aside>
+
+  <section class="circuit wrap" id="maitrise-budget" data-audience="entreprise" aria-labelledby="circuit-title">
+    <div class="circuit-heading">
+      <p class="eyebrow" data-audience="entreprise">MAÎTRISE DU BUDGET</p>
+      <h2 id="circuit-title">Décidez avec une vision claire du budget.</h2>
+      <p data-audience="entreprise">Des propositions détaillées et des tarifs visibles pour comprendre ce que vous achetez et arbitrer selon vos priorités.</p>
+    </div>
+    <div class="circuit-grid" data-audience="entreprise">
+      <article class="circuit-card">
+        <span class="circuit-value" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8m-8 4h5"/></svg></span>
+        <h3>Une prestation détaillée</h3>
+        <p>Consultez le programme, le format et les modalités de la formation pour comparer ce qui vous est proposé.</p>
+      </article>
+      <article class="circuit-card">
+        <span class="circuit-value" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15V8M20 12h-5v4h5"/></svg></span>
+        <h3>Un tarif visible</h3>
+        <p>Le prix figure dans la proposition. Échangez avec le formateur sur le contenu et les modalités avant de vous engager.</p>
+      </article>
+      <article class="circuit-card">
+        <strong class="circuit-value">0 €</strong>
+        <h3>D’abonnement pour l’entreprise</h3>
+        <p>Accédez à la plateforme et organisez vos formations sans abonnement. Chaque prestation reste facturée au tarif de la proposition acceptée.</p>
+      </article>
+    </div>
+    <p class="circuit-note" data-audience="entreprise">Retrouvez les conditions d’utilisation et le détail des commissions applicables aux intervenants sur la <a href="/tarifs">page Tarifs</a>.</p>
+  </section>
+
+  <section class="quality-section wrap" id="cadre-qualiopi" aria-labelledby="quality-title">
+    <p class="eyebrow" data-audience="formateur" hidden>CADRE QUALIOPI</p>
+    <div class="quality">
+    <div class="quality-logo">
+      <img src="/images/brand/logo-mc-consulting-30-2024-b-cfiYeahTYFRfjXjk.png" alt="MC Consulting" width="72" height="72" loading="lazy">
+    </div>
+    <div>
+      <p class="eyebrow" data-audience="entreprise">MC Consulting</p>
+      <h2 id="quality-title"><span data-audience="entreprise">Un cadre Qualiopi pour vos formations.</span><span data-audience="formateur" hidden>Animez vos formations dans un cadre Qualiopi.</span></h2>
+      <p data-audience="entreprise">Les conventions sont portées par MC Consulting, organisme partenaire certifié Qualiopi.</p>
+      <ul class="quality-points" data-audience="formateur" hidden>
+        <li>Vous n'avez pas besoin d'être certifié Qualiopi.</li>
+        <li>Les conventions de formation sont portées par MC Consulting, organisme partenaire certifié Qualiopi.</li>
+        <li>Une prise en charge OPCO / FAF est possible selon les conditions du financeur.</li>
+      </ul>
+    </div>
+    <div class="quality-cert">
+      <img src="/images/brand/logoqualiopi-300dpi-avec-marianne-C7baajo32JwE586o.png" alt="Qualiopi — processus certifié" width="164" height="68" loading="lazy">
+      <p>La certification qualité a été délivrée au titre de la catégorie d'action suivante : Actions de formation</p>
+    </div>
+    </div>
+  </section>
+
+  <section class="wt-site-faq" id="questions-frequentes" aria-labelledby="faq-title" itemscope itemtype="https://schema.org/FAQPage">
+    <div class="faq-header"><h2 id="faq-title">Questions fréquentes</h2></div>
+    <div id="faq-entreprise" data-audience="entreprise">
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">Comment trouver un formateur pour mon entreprise ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        <p itemprop="text">Vous pouvez consulter le catalogue public ou <a href="/trouver-une-formation">décrire votre besoin sans créer de compte</a>. Depuis votre espace entreprise, vous pouvez comparer les propositions et échanger avec les intervenants avant de choisir celui qui correspond à votre projet.</p>
+      </div>
+    </details>
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">Quelles informations puis-je comparer avant de choisir ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        <p itemprop="text">Vous pouvez consulter les profils des intervenants et comparer les programmes, les tarifs, les formats et les disponibilités indiqués dans leurs propositions. Les échanges directs avec le formateur permettent de préciser votre besoin avant de confirmer votre choix.</p>
+      </div>
+    </details>
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">Comment Whotrain simplifie-t-il la gestion des formations ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        <p itemprop="text">Whotrain centralise les échanges, les propositions et les documents de vos missions. La plateforme permet de générer les conventions et de retrouver le suivi des présences, les évaluations et la facturation dans un même espace.</p>
+      </div>
+    </details>
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">L’accès à Whotrain est-il gratuit ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        <p itemprop="text">L’accès est gratuit et sans abonnement pour les entreprises, quel que soit le nombre d’intervenants avec lesquels elles travaillent. L’inscription des intervenants est également gratuite ; une commission s’applique lorsqu’une mission est réalisée. Les conditions sont détaillées sur la <a href="/tarifs">page Tarifs</a>.</p>
+      </div>
+    </details>
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">Puis-je utiliser Whotrain si je connais déjà mon formateur ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        <p itemprop="text">Oui. Vous pouvez conserver votre relation directe avec votre intervenant et utiliser Whotrain pour organiser et suivre vos formations. La recherche d’un nouveau formateur est une possibilité, pas un préalable à l’utilisation des outils de gestion.</p>
+      </div>
+    </details>
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">Qui porte le cadre Qualiopi des formations ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        <p itemprop="text">Les conventions de formation sont portées par MC Consulting, organisme partenaire certifié Qualiopi au titre des actions de formation. Une prise en charge OPCO est possible selon les conditions du financeur. Ce cadre concerne les prestations de formation.</p>
+      </div>
+    </details>
+    </div>
+    <div id="faq-formateur" data-audience="formateur" hidden>
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">Comment proposer mes formations aux entreprises ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        <p itemprop="text">Créez votre profil et présentez vos prestations. Vous pouvez répondre aux besoins publiés par les entreprises avec votre programme, votre tarif et vos disponibilités, ou inviter vos propres clients. Les échanges se poursuivent directement avec l’entreprise sur la plateforme.</p>
+      </div>
+    </details>
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">Puis-je utiliser Whotrain avec mes propres clients ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        <p itemprop="text">Oui. Vous pouvez inviter votre entreprise cliente sur Whotrain et conserver votre relation directe. La plateforme centralise les documents et le suivi de la mission. Pour les formations, MC Consulting porte le cadre Qualiopi et la commission est de 10 % par mission réalisée avec le client invité.</p>
+      </div>
+    </details>
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">Qui fixe le prix et le programme de mes prestations ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        <p itemprop="text">Vous fixez votre tarif et présentez votre programme dans votre proposition. Vous précisez vos disponibilités et pouvez ajuster la proposition tant qu’elle n’est pas acceptée. L’entreprise choisit ensuite la prestation qui correspond à son besoin.</p>
+      </div>
+    </details>
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">Quels documents administratifs sont pris en charge ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        <p itemprop="text">Pour les formations, la plateforme génère et centralise les conventions, les feuilles de présence, les attestations, les évaluations et les documents de facturation. Vous retrouvez les informations dans votre espace et assurez le suivi de votre intervention, notamment les présences.</p>
+      </div>
+    </details>
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">Faut-il être certifié Qualiopi pour proposer une formation sur Whotrain ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        <p itemprop="text">Non. Pour les prestations de formation réalisées dans ce cadre, les conventions sont portées par MC Consulting, organisme partenaire certifié Qualiopi. Le formateur n’a pas à porter lui-même cette certification. Une prise en charge OPCO est possible selon les conditions du financeur. Ce cadre concerne les actions de formation.</p>
+      </div>
+    </details>
+    <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <summary class="faq-q"><span itemprop="name">L’inscription sur Whotrain est-elle gratuite ?</span><span class="arrow" aria-hidden="true">▼</span></summary>
+      <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        <p itemprop="text">Oui. La création du profil est gratuite et sans abonnement. Une commission s’applique uniquement lorsqu’une mission est réalisée : 20 % pour une formation trouvée sur Whotrain, 10 % pour une formation avec un client que vous invitez, et 10 % pour le coaching et les conférences. Consultez le <a href="/tarifs">détail des tarifs</a>.</p>
+      </div>
+    </details>
+    </div>
+  </section>
+
+  <section class="close wrap" aria-labelledby="close-title">
+    <h2 id="close-title">Choisissez vos formateurs. Simplifiez la gestion de vos formations.</h2>
+    <div class="actions" id="close-entreprise" data-audience="entreprise">
+      <a class="btn btn-rose" href="/trouver-une-formation">Décrivez votre besoin</a>
+      <a class="btn btn-line" href="https://app.whotrain.com/public/catalog">Trouver un formateur</a>
+    </div>
+    <div class="actions" id="close-formateur" data-audience="formateur" hidden>
+      <a class="btn btn-orange" href="https://app.whotrain.com/register">Créer mon profil</a>
+    </div>
+  </section>
+</main>
 
 <script>
-  (function () {
-    var stage = document.querySelector('.board-stage');
-    var cards = document.querySelectorAll('.float');
-    if (!stage || !cards.length) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var ticking = false;
-    function place() {
-      var view = window.innerHeight;
-      var rect = stage.getBoundingClientRect();
-      var progress = (rect.top + rect.height * 0.5 - view * 0.5) / view;
-      if (progress > 1) progress = 1;
-      if (progress < -1) progress = -1;
-      cards.forEach(function (card) {
-        var amp = parseFloat(card.getAttribute('data-drift')) || 0;
-        var y = progress * amp;
-        if (y > Math.abs(amp)) y = Math.abs(amp);
-        if (y < -Math.abs(amp)) y = -Math.abs(amp);
-        card.style.transform = 'translateY(' + y.toFixed(2) + 'px)';
+(function () {
+  var home = document.querySelector('.wt-home');
+  if (!home) return;
+  var audienceCopy = {
+    entreprise: {
+      title: 'Achetez et gérez', accent: 'vos formations, simplement.',
+      evaluation: 'Suivez les retours des participants.',
+      evaluationDescription: 'Retrouvez les évaluations de chaque session dans votre espace.',
+      close: 'Choisissez vos formateurs. Simplifiez la gestion de vos formations.'
+    },
+    formateur: {
+      title: 'Vendez et gérez', accent: 'vos formations, simplement.',
+      evaluation: 'Valorisez vos interventions.',
+      evaluationDescription: 'Consultez les retours après chaque formation.',
+      close: 'Présentez vos formations. Simplifiez leur gestion.'
+    }
+  };
+  function selectAudience(audience) {
+    var copy = audienceCopy[audience];
+    if (!copy || home.dataset.currentAudience === audience) return;
+    home.dataset.currentAudience = audience;
+    home.querySelectorAll('[data-audience-choice]').forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.dataset.audienceChoice === audience));
+    });
+    home.querySelectorAll('[data-audience]').forEach(function (block) {
+      block.hidden = block.dataset.audience !== audience;
+    });
+    home.querySelector('[data-hero-title]').textContent = copy.title;
+    home.querySelector('[data-hero-accent]').textContent = copy.accent;
+    home.querySelector('[data-evaluation-title]').textContent = copy.evaluation;
+    home.querySelector('[data-evaluation-description]').textContent = copy.evaluationDescription;
+    home.querySelector('#close-title').textContent = copy.close;
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      home.querySelector('h1').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' });
+    }
+  }
+  home.querySelectorAll('[data-audience-choice]').forEach(function (button) {
+    button.addEventListener('click', function () { selectAudience(button.dataset.audienceChoice); });
+  });
+  document.querySelectorAll('.wt-home [data-modele-group]').forEach(function (group) {
+    var steps = Array.from(group.querySelectorAll('.modele-step'));
+    var images = Array.from(group.querySelectorAll('.modele-visual img'));
+    steps.forEach(function (step) {
+      step.querySelector('summary').addEventListener('click', function (event) {
+        // Keep one step selected, and its matching illustration, in each block.
+        event.preventDefault();
+        if (step.open) return;
+        steps.forEach(function (other) { if (other !== step) other.open = false; });
+        step.open = true;
       });
-      ticking = false;
-    }
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(place);
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    place();
-  })();
+      step.addEventListener('toggle', function () {
+        if (!step.open) return;
+        steps.forEach(function (other) { if (other !== step) other.open = false; });
+        images.forEach(function (image) {
+          var selected = image.id === step.getAttribute('data-preview');
+          image.hidden = !selected;
+          if (selected) {
+            group.querySelector('figcaption').textContent = image.getAttribute('data-caption') || 'Illustration provisoire';
+          }
+          if (selected && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            image.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: 'ease-out' });
+          }
+        });
+      });
+    });
+  });
+})();
 </script>

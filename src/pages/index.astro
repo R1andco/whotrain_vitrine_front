@@ -1,6 +1,55 @@
 ---
 import EmbedPage from '../layouts/EmbedPage.astro';
 import site from '../config/site.json';
+import homeFaq from '../data/home-faq.json';
+
+const websiteLd = {
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  name: site.name,
+  url: site.url,
+  description: site.description,
+  inLanguage: 'fr-FR',
+  publisher: { '@id': `${site.url}/#organization` },
+  about: { '@id': `${site.url}/#app` },
+};
+
+const softwareLd = {
+  '@type': 'SoftwareApplication',
+  '@id': `${site.url}/#app`,
+  name: site.name,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  url: site.app.register.replace(/\/register$/, ''),
+  description: site.description,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'EUR',
+    description:
+      'Accès entreprise gratuit, sans abonnement. Commission intervenants uniquement à la mission — détail sur /tarifs.',
+  },
+  publisher: { '@id': `${site.url}/#organization` },
+};
+
+const faqLd = {
+  '@type': 'FAQPage',
+  '@id': `${site.url}/#faq`,
+  mainEntity: homeFaq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
 ---
 
-<EmbedPage file={site.home.embed} title={site.home.title} description={site.home.description} />
+<EmbedPage
+  file={site.home.embed}
+  title={site.home.title}
+  description={site.home.description}
+  jsonLd={[websiteLd, softwareLd, faqLd]}
+/>
+

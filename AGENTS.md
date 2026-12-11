@@ -34,7 +34,13 @@ Deux articles historiques sont encore du HTML dans `embeds/` (`embed:` dans le f
 
 ## Vidéos
 
-Un tuto = un fichier `src/content/videos/<slug>.md`, d'après `templates/video.md`.
+Un clic sur une vignette ouvre un lecteur intégré dans une fenêtre sur la page ; Fermer, Échap ou le fond ferment le lecteur et arrêtent la vidéo. Sans JavaScript, les liens ouvrent YouTube.
+
+La page `/tutos` affiche les vidéos publiques de la playlist YouTube « Tutos » en vignettes cliquables. Les ajouts se gèrent sur YouTube. Le navigateur actualise la grille avec le flux public `/tutos/playlist.xml`, relayé par nginx en production (cache 10 minutes) et par Vite en développement. Déployer aussi `docker/nginx.conf` pour conserver cette actualisation. Un simple hébergement de `dist/` sans ce relais affiche uniquement les vidéos de secours.
+
+`src/data/tutos.json` contient l'identifiant de playlist et les vidéos de secours, vérifiées le 26 novembre 2026, utilisées sans JavaScript ou si YouTube est indisponible. En cas de changement de playlist, adapter également les deux relais (`astro.config.mjs`, `docker/nginx.conf`). Le flux YouTube est limité aux vidéos qu'il expose (jusqu'à 15) ; le lien vers la playlist complète reste toujours accessible. Au-delà, prévoir l'API YouTube pour un catalogue exhaustif.
+
+Les pages détaillées existantes restent disponibles à leurs URLs. Pour une page de tuto détaillée complémentaire, utiliser un fichier `src/content/videos/<slug>.md`, d'après `templates/video.md`.
 
 - `youtubeId` est l'identifiant YouTube, pas l'URL complète.
 - `audience` vaut `entreprises`, `intervenants` ou `tous`.
@@ -62,6 +68,10 @@ Fichiers dans `src/content/legal/`. Pour une CGU ou une CGV, modifie le markdown
 Les prix ne se recopient pas dans `site.json`. La page à citer est `/tarifs` (`embeds/tarifs.html` tant que la page n'est pas réécrite).
 
 `/pour-les-agents` est la page lisible pour un agent tiers. Les robots autorisent les crawlers de réponses (GPTBot, Perplexity, Google-Extended, Claude, Applebot-Extended).
+
+- `/sitemap.xml` — généré par `src/pages/sitemap.xml.ts` (disponible en `astro dev` et après `npm run build`). Inclut les pages publiques, `/facts.json` et `/llms.txt`.
+- `/llms.txt` et `/facts.json` — découverte aussi via `robots.txt`, le lien `rel="describedby"` et `/pour-les-agents`.
+- La home expose les schémas JSON-LD `Organization`, `WebSite`, `SoftwareApplication` et `FAQPage`.
 
 ## Images
 

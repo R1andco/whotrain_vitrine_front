@@ -3,7 +3,14 @@
     "slug": "entreprises",
     "embed": "entreprises.html",
     "title": "Entreprises",
-    "description": "Entreprises : optimisez vos formations professionnelles avec Whotrain, gagnez du temps, trouvez rapidement le bon formateur et réduisez vos coûts et votre gestion administrative.",
+    "description": "Entreprises : un seul compte pour trouver des formateurs, contractualiser, gérer vos sessions et vos documents. Accès gratuit, cadre Qualiopi via MC Consulting.",
+    "noindex": false
+  },
+  {
+    "slug": "trouver-une-formation",
+    "embed": "trouver-une-formation.html",
+    "title": "Trouver une formation",
+    "description": "Exprimez votre besoin de formation sans inscription. Whotrain identifie les formateurs disponibles qui correspondent à votre projet.",
     "noindex": false
   },
   {
@@ -16,8 +23,8 @@
   {
     "slug": "portage-qualiopi",
     "embed": "portage-qualiopi.html",
-    "title": "Vendre des formations sans créer d'organisme de formation",
-    "description": "Vos salariés forment déjà vos équipes ? Vendez vos formations à d'autres entreprises grâce au portage Qualiopi Whotrain, sans créer d'organisme de formation ni gérer l'administratif.",
+    "title": "Former d'autres entreprises",
+    "description": "Vos clients achètent déjà votre expertise. Vendez-leur les formations qui vont avec, sans créer d'organisme de formation. Cadre Qualiopi porté par MC Consulting.",
     "noindex": false
   },
   {
@@ -30,8 +37,8 @@
   {
     "slug": "pourquoi-whotrain",
     "embed": "pourquoi-whotrain.html",
-    "title": "Pourquoi Whotrain ?",
-    "description": "Découvrez Whotrain, la plateforme qui simplifie la formation professionnelle. Connectez formateurs, entreprises et apprenants. Pourquoi nous avons construit cette plateforme.",
+    "title": "Le modèle Whotrain",
+    "description": "Découvrez le modèle Whotrain : prix lisibles, commission connue, relation directe entre entreprises et formateurs. Cadre Qualiopi porté par MC Consulting.",
     "noindex": false
   },
   {
