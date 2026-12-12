@@ -186,7 +186,7 @@
   .wt-home .circuit h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: -.04em; font-weight: 700; line-height: 1.18; }
   .wt-home .circuit-heading p { margin-top: 20px; color: var(--text-2); font-size: 1.05rem; line-height: 1.65; }
   .wt-home .circuit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .wt-home .circuit-card { padding: 32px; border: 1px solid var(--line); border-radius: 24px; }
+  .wt-home .circuit-card { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; padding: 32px; border: 1px solid var(--line); border-radius: 24px; }
   .wt-home .circuit-card:nth-child(1) { background: #fff7fc; }
   .wt-home .circuit-card:nth-child(2) { background: #fff9f3; }
   .wt-home .circuit-card:nth-child(3) { background: #fafafa; }
@@ -218,7 +218,7 @@
     .wt-home .circuit { margin-top: 80px; }
     .wt-home .circuit-heading { margin-bottom: 32px; }
     .wt-home .circuit-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    .wt-home .circuit-card { padding: 28px; }
+    .wt-home .circuit-card { display: block; grid-row: auto; padding: 28px; }
     .wt-home .hero h1 { font-size: clamp(2.1rem, 7.8vw, 3.1rem); line-height: 1.1; margin-bottom: 24px; }
     .wt-home .hero h1 .hero-line2 { margin-top: 8px; }
     .wt-home .hero .lead { font-size: 1.05rem; }
@@ -432,7 +432,7 @@
     </figure>
     <div class="circuit-grid trainer-tariff-cards" aria-label="Les frais pour vos missions de formation">
       <article class="circuit-card">
-        <strong class="circuit-value">0 €</strong>
+        <div class="trainer-tariff-price"><strong class="circuit-value">0 €</strong></div>
         <h3>D’inscription et d’abonnement</h3>
         <ul>
           <li>Créez votre profil et présentez vos formations.</li>
@@ -440,8 +440,10 @@
         </ul>
       </article>
       <article class="circuit-card">
-        <strong class="circuit-value">10 %</strong>
-        <small class="commission-label">de commission par prestation</small>
+        <div class="trainer-tariff-price">
+          <strong class="circuit-value">10 %</strong>
+          <small class="commission-label">de commission par prestation</small>
+        </div>
         <h3>Vous invitez votre client</h3>
         <ul>
           <li>Travaillez avec vos clients dans un cadre Qualiopi.</li>
@@ -449,8 +451,10 @@
         </ul>
       </article>
       <article class="circuit-card">
-        <strong class="circuit-value">20 %</strong>
-        <small class="commission-label">de commission par prestation</small>
+        <div class="trainer-tariff-price">
+          <strong class="circuit-value">20 %</strong>
+          <small class="commission-label">de commission par prestation</small>
+        </div>
         <h3>Mission trouvée sur Whotrain</h3>
         <ul>
           <li>Répondez à des offres et signez de nouvelles missions.</li>
@@ -467,13 +471,13 @@
       <h2 id="trainer-management-title">Centralisez le suivi de vos formations.</h2>
       <dl class="management-points">
         <dt>Contrats</dt>
-        <dd>Les conventions de vos formations sont générées et signées électroniquement.</dd>
+        <dd>Les bons de commande de vos interventions sont générés et signés électroniquement.</dd>
         <dt>Feuilles de présence</dt>
-        <dd>Suivez les émargements des participants et retrouvez les signatures et horodatages de chaque session.</dd>
+        <dd>Gérez les émargements des participants. Emails et QR code</dd>
         <dt>Évaluations</dt>
-        <dd>Consultez ou téléchargez les résultats des questionnaires de satisfaction et d’évaluation des compétences pour chacune de vos formations.</dd>
-        <dt>Facturation</dt>
-        <dd>Retrouvez vos devis et les documents de facturation de chaque mission au même endroit, et téléchargez-les pour votre suivi.</dd>
+        <dd>Les questionnaires de satisfaction et d’évaluation sont générés automatiquement. Vous pouvez les modifier pour chacune de vos formations.</dd>
+        <dt>BPF</dt>
+        <dd>Retrouvez toutes les informations pour remplir votre BPF au même endroit, et téléchargez-les pour votre suivi.</dd>
       </dl>
       <div class="actions"><a class="btn btn-orange" href="https://app.whotrain.com/register">Créer mon profil</a></div>
     </div>
