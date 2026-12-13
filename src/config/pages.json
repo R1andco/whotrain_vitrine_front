@@ -2,8 +2,8 @@
   {
     "slug": "entreprises",
     "embed": "entreprises.html",
-    "title": "Entreprises",
-    "description": "Entreprises : un seul compte pour trouver des formateurs, contractualiser, gérer vos sessions et vos documents. Accès gratuit, cadre Qualiopi via MC Consulting.",
+    "title": "Entreprises : organisez les formations de vos équipes",
+    "description": "Organisez les formations de vos équipes : choix des intervenants, sessions, participants, documents et évaluations dans votre espace entreprise Whotrain.",
     "noindex": false
   },
   {
@@ -16,8 +16,8 @@
   {
     "slug": "intervenants",
     "embed": "intervenants.html",
-    "title": "Intervenants (formateurs, coachs, conférenciers, concepteurs)",
-    "description": "Intervenants : développez votre activité, trouvez des missions sans prospecter, simplifiez la gestion administrative et bénéficiez de ressources pour développer votre activité.",
+    "title": "Formateurs : portage Qualiopi, missions et gestion des formations",
+    "description": "Formez vos clients dans un cadre Qualiopi, répondez aux offres avec vos programmes et tarifs, et gérez vos formations réalisées sur Whotrain.",
     "noindex": false
   },
   {
