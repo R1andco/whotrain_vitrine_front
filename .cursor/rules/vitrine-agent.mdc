@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Vitrine Whotrain
 
-Lis `AGENTS.md` avant de modifier ce projet.
+Lis `Post_Site_Vitrine.md` avant de modifier ce projet.
 
 - Article : `src/content/blog/<slug>.md`, calqué sur `templates/article.md`. Ne change pas le composant des cartes du blog.
 - Vidéo : `src/content/videos/<slug>.md`, avec `youtubeId` seul.
