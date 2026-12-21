@@ -34,7 +34,7 @@ export const GET: APIRoute = async () => {
       { name: 'Tarifs', url: `${site.url}/tarifs` },
       { name: 'Blog', url: `${site.url}/blog` },
       { name: 'Tutos', url: `${site.url}/tutos` },
-      { name: 'W-Club', url: `${site.url}/w-club-ressources` },
+      { name: 'WOA', url: `${site.url}/w-club-ressources` },
       { name: 'Pour les agents', url: `${site.url}/pour-les-agents` },
     ],
     articles: posts.map((post) => ({

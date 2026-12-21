@@ -26,7 +26,7 @@ export const GET: APIRoute = async () => {
     `- [Tarifs](${site.url}/tarifs): prix entreprises et commission intervenants.`,
     `- [Blog](${site.url}/blog): articles, dans Ressources.`,
     `- [Tutos](${site.url}/tutos): vidéos YouTube, dans Ressources.`,
-    `- [W-Club](${site.url}/w-club-ressources): communauté et échanges, dans Ressources.`,
+    `- [WOA](${site.url}/w-club-ressources): communauté et échanges, dans Ressources.`,
     `- [Pour les agents](${site.url}/pour-les-agents): faits citables.`,
     `- [Faits JSON](${site.url}/facts.json): même information, structurée.`,
     '',

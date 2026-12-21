@@ -57,7 +57,7 @@
       "children": [
         { "label": "Blog", "href": "/blog" },
         { "label": "Tutos", "href": "/tutos" },
-        { "label": "W-Club", "href": "/w-club-ressources" }
+        { "label": "WOA", "href": "/w-club-ressources" }
       ]
     },
     { "label": "Tarifs", "href": "/tarifs" }
@@ -68,7 +68,7 @@
     { "label": "Formateurs", "href": "/intervenants" },
     { "label": "Blog", "href": "/blog" },
     { "label": "Tutos", "href": "/tutos" },
-    { "label": "W-Club", "href": "/w-club-ressources" },
+    { "label": "WOA", "href": "/w-club-ressources" },
     { "label": "Le modèle", "href": "/pourquoi-whotrain" },
     { "label": "Tarifs", "href": "/tarifs" },
     { "label": "Pour les agents", "href": "/pour-les-agents" }

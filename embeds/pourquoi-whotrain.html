@@ -1,168 +1,83 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Le modèle | Whotrain</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;display=swap" rel="stylesheet">
+<title>Le modèle Whotrain : relation directe et gestion des formations</title>
+<link rel="stylesheet" href="/styles/partner-pages.css">
 <style>
-  .wt-modele {
-    --white: #fff; --bg: #f5f5f7; --text: #1d1d1f; --text-2: #6e6e73;
-    --rose: #FE36AA; --orange: #FD7F08; --line: rgba(0,0,0,.09);
-    --font: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif; --radius: 28px;
-    font-family: var(--font); color: var(--text); background: var(--white); -webkit-font-smoothing: antialiased;
-  }
-  .wt-modele * { box-sizing: border-box; }
-  .wt-modele h1, .wt-modele h2, .wt-modele h3, .wt-modele p { margin: 0; }
-  .wt-modele a { color: inherit; text-decoration: none; }
-  .wt-modele img { max-width: 100%; display: block; }
-  .wt-modele a:focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; }
-  .wt-modele .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
-  .wt-modele .gradient { background: linear-gradient(110deg, var(--rose) 8%, var(--orange) 96%); background-clip: text; -webkit-background-clip: text; color: transparent; }
-  .wt-modele .eyebrow { font-size: .875rem; font-weight: 700; letter-spacing: .02em; color: var(--text-2); }
-  .wt-modele .btn {
-    min-height: 52px; padding: 14px 25px; display: inline-flex; align-items: center; justify-content: center;
-    border: 1.5px solid transparent; border-radius: 980px; font-family: var(--font);
-    font-size: .95rem; font-weight: 700; line-height: 1.35; text-align: center;
-    transition: transform .2s, box-shadow .2s, background .2s, border-color .2s;
-  }
-  .wt-modele .btn:hover { transform: translateY(-2px); }
-  .wt-modele .btn-rose { background: var(--rose); color: var(--white); }
-  .wt-modele .btn-rose:hover { box-shadow: 0 6px 24px rgba(254,54,170,.22); }
-  .wt-modele .btn-line { background: var(--white); border-color: rgba(0,0,0,.14); }
-  .wt-modele .btn-line:hover { background: #eeeef0; }
-  .wt-modele .actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; }
-  .wt-modele .hero { padding: 72px 24px 48px; text-align: center; }
-  .wt-modele .hero-inner { max-width: 900px; margin: 0 auto; }
-  .wt-modele .hero h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 700; letter-spacing: -.045em; line-height: 1.05; margin-bottom: 20px; }
-  .wt-modele .lead { font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.6; color: var(--text-2); max-width: 640px; margin-inline: auto; }
-  .wt-modele .hero .actions { margin-top: 28px; }
-  .wt-modele .principle { padding: 40px 24px 80px; text-align: center; }
-  .wt-modele .principle .eyebrow { margin-bottom: 20px; }
-  .wt-modele .principle h2 { font-size: clamp(2rem, 4.3vw, 3.5rem); font-weight: 700; letter-spacing: -.045em; line-height: 1.12; }
-  .wt-modele .principle h2 span { display: block; }
-  .wt-modele .principle > p:last-child { font-size: 1.05rem; line-height: 1.6; color: var(--text-2); max-width: 600px; margin: 24px auto 0; }
-  .wt-modele .section, .wt-modele .soft { padding: 72px 0; }
-  .wt-modele .soft { background: var(--bg); }
-  .wt-modele .section-heading { max-width: 720px; margin: 0 auto 40px; text-align: center; }
-  .wt-modele .section-heading h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.15; }
-  .wt-modele .section-heading p { font-size: 1.05rem; color: var(--text-2); margin-top: 14px; line-height: 1.55; }
-  .wt-modele .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .wt-modele .feature { padding: 32px; border-radius: var(--radius); background: var(--white); }
-  .wt-modele .feature-icon { width: 48px; height: 48px; border-radius: 16px; background: var(--bg); margin-bottom: 22px; display: grid; place-items: center; }
-  .wt-modele .feature-icon svg { width: 24px; height: 24px; }
-  .wt-modele .feature:first-child .feature-icon { background: #fcebf5; color: #a82b70; }
-  .wt-modele .feature:nth-child(4) .feature-icon { background: #fff0e2; color: #97501d; }
-  .wt-modele .feature h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; margin-bottom: 12px; }
-  .wt-modele .feature p { font-size: 1rem; line-height: 1.6; color: var(--text-2); }
-  .wt-modele .text-link { text-decoration: underline; text-underline-offset: 3px; }
-  .wt-modele .team-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 56px; }
-  .wt-modele .team-photo { margin: 0; overflow: hidden; border-radius: var(--radius); background: var(--bg); }
-  .wt-modele .team-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center; }
-  .wt-modele .team-copy > .eyebrow { margin-bottom: 18px; }
-  .wt-modele .team-copy h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.15; margin-bottom: 30px; }
-  .wt-modele .founder + .founder { margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--line); }
-  .wt-modele .founder h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; margin-bottom: 6px; }
-  .wt-modele .founder .role { font-size: .875rem; line-height: 1.5; color: var(--text-2); margin-bottom: 12px; }
-  .wt-modele .founder .bio { font-size: 1rem; line-height: 1.6; color: var(--text-2); }
-  .wt-modele .founder a { display: inline-block; font-size: .875rem; margin-top: 12px; }
-  .wt-modele .quality { display: grid; grid-template-columns: 88px minmax(0, 1fr) 180px; align-items: center; gap: 28px; padding: 0 0 64px; }
-  .wt-modele .quality-logo { width: 88px; height: 88px; background: var(--bg); border-radius: 20px; display: grid; place-items: center; padding: 10px; }
-  .wt-modele .quality-logo img { width: 100%; height: 100%; object-fit: contain; }
-  .wt-modele .quality .eyebrow { margin-bottom: 8px; }
-  .wt-modele .quality h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -.025em; line-height: 1.25; margin-bottom: 12px; }
-  .wt-modele .quality p { font-size: 1rem; line-height: 1.6; color: var(--text-2); }
-  .wt-modele .quality-cert img { width: 164px; height: auto; object-fit: contain; }
-  .wt-modele .quality-cert p { font-size: .75rem; line-height: 1.4; margin-top: 12px; }
-  .wt-modele .quality-cert a { display: inline-block; margin-top: 12px; font-size: .875rem; }
-  .wt-modele .close { background: var(--bg); text-align: center; padding: 72px 32px; margin: 0 24px 48px; border-radius: var(--radius); }
-  .wt-modele .close .eyebrow { margin-bottom: 18px; }
-  .wt-modele .close h2 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.05; margin-bottom: 16px; }
-  .wt-modele .close > p:not(.eyebrow) { color: var(--text-2); font-size: 1.1rem; line-height: 1.6; margin: 0 auto 28px; max-width: 560px; }
-  @media (max-width: 900px) {
-    .wt-modele .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .wt-modele .team-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-    .wt-modele .team-photo { max-width: 640px; width: 100%; margin-inline: auto; }
-    .wt-modele .team-photo img { aspect-ratio: 4 / 3; }
-    .wt-modele .quality { grid-template-columns: 70px minmax(0, 1fr); gap: 20px; }
-    .wt-modele .quality-logo { width: 70px; height: 70px; }
-    .wt-modele .quality-cert { grid-column: 2; max-width: 250px; }
-  }
-  @media (max-width: 720px) {
-    .wt-modele .wrap { width: calc(100% - 40px); }
-    .wt-modele .hero { padding: 48px 20px 36px; }
-    .wt-modele .hero h1 .gradient { display: block; margin-top: 6px; }
-    .wt-modele .principle { padding: 24px 20px 48px; }
-    .wt-modele .section, .wt-modele .soft { padding: 48px 0; }
-    .wt-modele .section-heading { margin-bottom: 28px; }
-    .wt-modele .feature-grid { grid-template-columns: minmax(0, 1fr); }
-    .wt-modele .feature { padding: 28px; }
-    .wt-modele .quality { grid-template-columns: 52px minmax(0, 1fr); align-items: start; padding-bottom: 48px; }
-    .wt-modele .quality-logo { width: 52px; height: 52px; border-radius: 12px; }
-    .wt-modele .close { margin: 0 12px 32px; padding: 52px 24px; border-radius: 24px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .wt-modele .btn { transition: none; } .wt-modele .btn:hover { transform: none; } }
+
+.wt-modele .model-visual { container-type:inline-size; }
+.wt-modele .connection { aspect-ratio:4/3; display:flex; flex-direction:column; justify-content:center; padding:clamp(18px,5cqw,36px); border-radius:20px; background:linear-gradient(135deg,#fe9cd1,#febd87); }
+.wt-modele .connection-people { display:grid; grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr); align-items:center; gap:10px; }
+.wt-modele .connection-person { background:#fff; border-radius:18px; padding:clamp(14px,4cqw,26px) clamp(10px,3cqw,20px); box-shadow:0 10px 24px rgba(70,28,10,.14); }
+.wt-modele .connection-icon { display:grid; place-items:center; width:44px; height:44px; border-radius:14px; margin-bottom:20px; background:#ffe8f5; color:#b32172; }
+.wt-modele .connection-person:last-child .connection-icon { background:#fff0df; color:#b94f00; }
+.wt-modele .connection-icon svg { width:25px; height:25px; }
+.wt-modele .connection-person h3 { font-size:clamp(14px,3.6cqw,20px); }
+.wt-modele .connection-person p { margin-top:10px; font-size:clamp(11px,2.6cqw,14px); color:var(--text-2); line-height:1.55; }
+.wt-modele .connection-arrow { width:30px; color:#8d3c00; }
+.wt-modele .connection-platform { margin-top:24px; background:#fff; border-radius:18px; padding:20px 22px; text-align:center; box-shadow:0 10px 24px rgba(70,28,10,.14); }
+.wt-modele .connection-platform strong { font-size:clamp(16px,3.8cqw,22px); }
+.wt-modele .connection-platform p { font-size:clamp(12px,2.7cqw,14px); color:var(--text-2); margin-top:7px; line-height:1.5; }
+.wt-modele .model-principle { position:relative; overflow:hidden; padding:40px 32px 32px; }
+.wt-modele .principle-number { color:#b32172; font-size:.85rem; font-weight:700; letter-spacing:.04em; margin-bottom:26px; }
+.wt-modele .model-principle:nth-child(2) .principle-number { color:#b94f00; }
+.wt-modele .model-principle h3 { font-size:1.4rem; }
+.wt-modele .ownership-note { margin-top:24px; padding-top:20px; border-top:1px solid var(--line); }
+.wt-modele .tool-points { margin-top:24px; }
+.wt-modele .role-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.wt-modele .role-card { border-radius:24px; border:1px solid var(--line); padding:32px; background:#fff8fc; }
+.wt-modele .role-card:last-child { background:#fff9f3; }
+.wt-modele .role-card h3 { font-size:1.4rem; }
+.wt-modele .role-card > p:not(.eyebrow) { margin-top:14px; color:var(--text-2); font-size:1rem; line-height:1.65; }
+.wt-modele .quality { margin-top:28px; }
+.wt-modele .price-card p { margin:0; }
+.wt-modele .team-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:64px; }
+.wt-modele .team-photo { border-radius:24px; overflow:hidden; background:#f5f5f7; }
+.wt-modele .team-photo img { width:100%; aspect-ratio:4/3; object-fit:cover; }
+.wt-modele .team-copy h2 { margin-bottom:30px; }
+.wt-modele .founder + .founder { margin-top:26px; padding-top:26px; border-top:1px solid var(--line); }
+.wt-modele .founder h3 { font-size:1.25rem; margin-bottom:6px; }
+.wt-modele .founder .role { font-size:.875rem; line-height:1.5; color:var(--text-2); margin-bottom:12px; }
+.wt-modele .founder .bio { font-size:1rem; line-height:1.65; color:var(--text-2); }
+.wt-modele .founder .text-link { font-size:.875rem; margin-top:12px; }
+.wt-modele .community { margin-top:32px; padding-top:26px; border-top:1px solid var(--line); }
+.wt-modele .community-links { display:flex; flex-wrap:wrap; gap:0 24px; }
+.wt-modele .community p { margin-top:10px; color:var(--text-2); line-height:1.65; }
+.wt-modele .close .lead { margin:20px auto 0; }
+.wt-modele .close .btn-orange { background:var(--orange); color:#fff; }
+.wt-modele .close .btn-orange:hover { box-shadow:0 6px 24px rgba(253,127,8,.2); }
+@media (max-width:760px) {
+ .wt-modele .role-pair,.wt-modele .team-grid { grid-template-columns:minmax(0,1fr); gap:32px; }
+ .wt-modele .role-card { padding:28px; }
+ .wt-modele .team-copy { grid-row:1; }
+}
+@media (max-width:420px) {
+ .wt-modele .connection-people { grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr); gap:7px; }
+ .wt-modele .connection-arrow { width:22px; }
+ .wt-modele .connection-icon { width:34px; height:34px; margin-bottom:14px; }
+ .wt-modele .connection-platform { margin-top:18px; padding:15px 12px; }
+}
 </style>
+<main class="wt-partner wt-modele">
+<section class="hero wrap" aria-labelledby="modele-title">
+ <div><p class="eyebrow">LE MODÈLE WHOTRAIN</p><h1 id="modele-title">La formation en direct.<span class="gradient">Un cadre pour tout organiser.</span></h1><p class="lead">L’entreprise choisit son formateur. Le formateur construit sa proposition. Whotrain réunit les échanges et la gestion des formations sur une même plateforme.</p><div class="actions"><a class="btn btn-rose" href="/trouver-une-formation">Décrivez votre besoin</a><a class="btn btn-line" href="/intervenants">Je suis formateur</a></div></div>
+ <div class="hero-visual"><p class="visual-label">LE CIRCUIT COURT DE LA FORMATION</p><figure class="model-visual"><div class="connection" role="img" aria-label="L’entreprise et le formateur échangent directement. Whotrain apporte les outils pour organiser et suivre la formation."><div class="connection-people"><div class="connection-person"><span class="connection-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V3h12v18M1 21h22M16 9h5v12M8 7h4m-4 4h4m-4 4h4"/></svg></span><h3>L’entreprise</h3><p>Son besoin.<br>Son choix d’intervenant.</p></div><svg class="connection-arrow" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h26m-5-5 5 5-5 5M29 23H3m5-5-5 5 5 5"/></svg><div class="connection-person"><span class="connection-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span><h3>Le formateur</h3><p>Son programme.<br>Son tarif, ses modalités.</p></div></div><div class="connection-platform"><strong>Whotrain</strong><p>Les outils pour organiser et suivre la formation.</p></div></div><figcaption>Une relation directe, avec des outils et un cadre de formation communs.</figcaption></figure></div>
+</section>
 
-<main class="wt-modele">
-  <section class="hero" aria-labelledby="modele-title">
-    <div class="hero-inner">
-      <h1 id="modele-title">Pourquoi <span class="gradient">Whotrain&nbsp;?</span></h1>
-      <p class="lead">Whotrain rapproche les entreprises des formateurs pour rendre les prix plus lisibles, les échanges directs et la gestion des formations plus simple.</p>
-      <div class="actions">
-        <a class="btn btn-rose" href="https://app.whotrain.com/register" target="_blank" rel="noopener">Commencer maintenant</a>
-        <a class="btn btn-line" href="https://calendar.app.google/AuvwUtDRiF8wqCEf8" target="_blank" rel="noopener">Réserver une démo</a>
-      </div>
-    </div>
-  </section>
+<nav class="page-links wrap" aria-label="Dans cette page"><a href="#nos-principes">Les principes</a><a href="#organisation">Les outils</a><a href="#cadre-formation">Le cadre Qualiopi</a><a href="#modele-economique">Les commissions</a><a href="#equipe">L’équipe</a></nav>
 
-  <section class="principle" aria-labelledby="principe-title">
-    <p class="eyebrow">Le principe</p>
-    <h2 id="principe-title"><span>Prix affichés.</span><span>Commission connue.</span><span class="gradient">Connexion directe.</span></h2>
-    <p>Vous connaissez les conditions avant de commencer. Vous échangez directement pour construire la prestation qui vous convient.</p>
-  </section>
+<section class="section wrap" id="nos-principes" aria-labelledby="principes-title"><div class="heading"><p class="eyebrow">CE QUE CE MODÈLE CHANGE</p><h2 id="principes-title">Le choix vous appartient.<br>L’organisation se partage.</h2><p class="lead">Trois principes pour construire une formation ensemble, du premier échange au suivi de la session.</p></div><div class="use-cases">
+<article class="use-case model-principle"><div class="principle-number">01 · RELATION DIRECTE</div><h3>Les bons échanges avant la décision.</h3><p>L’entreprise compare les profils, les programmes et les devis. Elle échange avec les formateurs pour préciser le besoin et affiner les propositions.</p></article>
+<article class="use-case model-principle"><div class="principle-number">02 · AUTONOMIE</div><h3>Le formateur garde la main.</h3><p>Il définit son programme, ses tarifs et ses disponibilités. L’entreprise choisit la proposition adaptée à son projet.</p><p class="ownership-note">Les contenus pédagogiques, méthodes et supports restent la propriété du formateur.</p></article>
+<article class="use-case model-principle"><div class="principle-number">03 · GESTION COMMUNE</div><h3>Une session, un espace de suivi.</h3><p>Les documents et les informations de chaque formation réalisée sur Whotrain sont regroupés au même endroit pour l’entreprise et le formateur.</p></article>
+</div></section>
 
-  <section class="soft" aria-labelledby="choix-title">
-    <div class="wrap">
-      <div class="section-heading">
-        <h2 id="choix-title">Ce qu’on fait différemment</h2>
-        <p>Des choix concrets pour les entreprises et les professionnels qui les accompagnent.</p>
-      </div>
-      <div class="feature-grid">
-        <article class="feature">
-          <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v18h18M8 16v-5m5 5V6m5 10v-7"/></svg></div>
-          <h3>Des prix et une commission lisibles</h3><p>L’accès est gratuit et sans abonnement pour les entreprises. Les intervenants connaissent la commission appliquée à leurs missions. Les conditions sont détaillées sur la <a class="text-link" href="/tarifs">page Tarifs</a>.</p>
-        </article>
-        <article class="feature">
-          <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a8 8 0 0 1-8 8H7l-5 3 1-7a8 8 0 1 1 18-4Z"/><path d="M7 10h10M7 14h6"/></svg></div>
-          <h3>Une relation directe</h3><p>L’entreprise choisit son intervenant. Le formateur fixe son prix. Ils échangent pour préciser le besoin, le programme et les dates de la prestation.</p>
-        </article>
-        <article class="feature">
-          <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8m-8 4h5"/></svg></div>
-          <h3>Une administration simplifiée</h3><p>Conventions, feuilles de présence, évaluations, attestations et factures : les documents sont générés et centralisés pour faciliter le suivi des formations.</p>
-        </article>
-        <article class="feature">
-          <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6Z"/><path d="m8 12 3 3 5-6"/></svg></div>
-          <h3>Un cadre qualité identifié</h3><p>Les conventions de formation sont portées par MC Consulting, organisme partenaire certifié Qualiopi pour les actions de formation.</p>
-        </article>
-        <article class="feature">
-          <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-3-2-7-2-10 1Zm0 0v15"/></svg></div>
-          <h3>Vos contenus restent les vôtres</h3><p>Les contenus pédagogiques, méthodes et supports des formateurs restent leur propriété. Whotrain ne revendique aucun droit dessus.</p>
-        </article>
-        <article class="feature">
-          <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M17 5a3 3 0 0 1 0 6m1 4a5 5 0 0 1 3 5"/></svg></div>
-          <h3>Des ressources pour progresser</h3><p>Le <a class="text-link" href="/w-club-ressources">W-Club</a>, les Office Hours et les articles permettent aux professionnels de découvrir des pratiques et d’échanger autour de leur métier.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+<section class="section project wrap" id="organisation" aria-labelledby="organisation-title"><figure class="proof"><img src="/images/modele/entreprises-gestion-centralisee-fond-v3.png" alt="Documents centralisés : programmes et devis, conventions, émargements, évaluations, attestations et factures" width="800" height="600" loading="lazy"><figcaption>Les documents accompagnent chaque étape de la formation.</figcaption></figure><div class="project-copy"><p class="eyebrow">LES OUTILS AU SERVICE DU MÉTIER</p><h2 id="organisation-title">Construisez la formation en direct.<br>Retrouvez sa gestion au même endroit.</h2><dl class="tool-points"><dt>Avant la session</dt><dd>Programmes, devis et échanges précisent ce qui sera réalisé. Les conventions et les bons de commande sont générés et signés électroniquement.</dd><dt>Pendant la formation</dt><dd>Dates, participants, lieu et émargements restent associés à la session.</dd><dt>Après la formation</dt><dd>Évaluations, attestations et éléments de facturation sont accessibles pour le suivi.</dd></dl><p class="hero-note">Ces outils concernent les formations réalisées sur Whotrain.</p></div></section>
 
-  <section class="section" aria-labelledby="equipe-title">
-    <div class="wrap team-grid">
-      <figure class="team-photo">
-        <img src="/images/embeds/photo-equipe-whotrain.jpg" alt="Erwan Le Verger et Benjamin Cristinelli, l’équipe Whotrain" width="1024" height="768" loading="lazy">
-      </figure>
-      <div class="team-copy">
-        <p class="eyebrow">L’équipe</p>
-        <h2 id="equipe-title">Conçu et développé par des acteurs de terrain.</h2>
-        <article class="founder">
+<section class="section wrap" id="cadre-formation" aria-labelledby="roles-title"><div class="heading"><p class="eyebrow">QUI FAIT QUOI ?</p><h2 id="roles-title">Des rôles clairs.<br>Un cadre pour travailler ensemble.</h2><p class="lead">La plateforme technique et l’organisme de formation partenaire apportent deux services complémentaires.</p></div><div class="role-pair"><article class="role-card"><p class="eyebrow">WHOTRAIN</p><h3>La mise en relation et les outils.</h3><p>Whotrain réunit les profils, les besoins publiés, les propositions, les échanges et les outils de gestion. L’entreprise et le formateur y construisent et suivent leur projet.</p></article><article class="role-card"><p class="eyebrow">MC CONSULTING</p><h3>Le cadre de formation et Qualiopi.</h3><p>MC Consulting porte les conventions de formation et le cadre qualité associé. Les formateurs peuvent travailler dans ce cadre sans être eux-mêmes certifiés Qualiopi.</p></article></div><div class="quality"><div class="quality-logo"><img src="/images/brand/logo-mc-consulting-30-2024-b-cfiYeahTYFRfjXjk.png" alt="MC Consulting" width="72" height="72" loading="lazy"></div><div><h2>Organisme partenaire certifié Qualiopi.</h2><p>Une prise en charge OPCO / FAF est possible selon les conditions du financeur et les fonds disponibles.</p><a class="text-link" href="/documents/certificat-qualiopi-mc-consulting.pdf">Consulter le certificat Qualiopi <span aria-hidden="true">↗</span></a></div><div class="quality-cert"><img src="/images/brand/logoqualiopi-300dpi-avec-marianne-C7baajo32JwE586o.png" alt="Qualiopi — processus certifié" width="164" height="68" loading="lazy"><p>La certification qualité a été délivrée au titre de la catégorie d’action suivante : Actions de formation.</p></div></div></section>
+
+<section class="section wrap" id="modele-economique" aria-labelledby="economique-title"><div class="heading"><p class="eyebrow">UN MODÈLE ÉCONOMIQUE LISIBLE</p><h2 id="economique-title">Le tarif du formateur.<br>Une commission connue.</h2><p class="lead">L’accès est gratuit, sans abonnement. Pour les formations, la commission dépend de l’origine du client et s’applique lorsqu’une mission est réalisée.</p></div><div class="prices"><article class="price-card"><div><strong class="price-value">0 €</strong></div><h3>Pour accéder à la plateforme</h3><p>L’entreprise recherche et organise ses formations. Le formateur crée son profil et présente ses formations, sans abonnement.</p></article><article class="price-card"><div><strong class="price-value">10 %</strong><small class="commission-label">de commission par prestation de formation</small></div><h3>Le formateur invite son client</h3><p>Il apporte la relation commerciale et utilise les outils de la plateforme ainsi que le cadre de formation porté par MC Consulting.</p></article><article class="price-card"><div><strong class="price-value">20 %</strong><small class="commission-label">de commission par prestation de formation</small></div><h3>La mission vient de Whotrain</h3><p>La plateforme apporte l’opportunité, la mise en relation et les outils pour gérer la formation dans le cadre du partenariat.</p></article></div><p class="pricing-note">Le formateur fixe librement son tarif. Pour le coaching et les conférences, la commission est de 10 % par mission réalisée.</p><div class="pricing-action"><a class="text-link" href="/tarifs">Voir les tarifs et leurs conditions <span aria-hidden="true">→</span></a></div></section>
+
+<section class="section wrap team-grid" id="equipe" aria-labelledby="equipe-title"><figure class="team-photo"><img src="/images/embeds/photo-equipe-whotrain.jpg" alt="Erwan Le Verger et Benjamin Cristinelli, l’équipe Whotrain" width="1024" height="768" loading="lazy"><figcaption>Erwan Le Verger et Benjamin Cristinelli, l’équipe Whotrain.</figcaption></figure><div class="team-copy"><p class="eyebrow">L’ÉQUIPE</p><h2 id="equipe-title">Conçu et développé par des acteurs de terrain.</h2>        <article class="founder">
           <h3>Erwan Le Verger</h3>
           <p class="role">Fondateur &amp; CEO</p>
           <p class="bio">Formateur depuis 2003 et dirigeant de MC Consulting. Il connaît le métier de formateur et les enjeux de gestion d’un organisme de formation.</p>
@@ -173,34 +88,9 @@
           <p class="role">Software Engineer &amp; Associé</p>
           <p class="bio">Ingénieur full-stack et sécurité, titulaire d’un titre RNCP de niveau 7 en sécurité des développements informatiques. Il conçoit et développe l’architecture technique de la plateforme.</p>
           <a class="text-link" href="https://www.linkedin.com/in/benjamin-cristinelli-04073822b/" target="_blank" rel="noopener">Profil LinkedIn de Benjamin</a>
-        </article>
-      </div>
-    </div>
-  </section>
+        </article><div class="community"><h3>Un métier qui se partage aussi.</h3><p>Retrouvez-nous tous les mois sur WOA et rejoignez notre groupe WhatsApp.</p><div class="community-links"><a class="text-link" href="/w-club-ressources">Découvrir WOA <span aria-hidden="true">→</span></a><a class="text-link" href="https://chat.whatsapp.com/IGCNvhwjqsGEM6usow0Ogx?mode=gi_t" target="_blank" rel="noopener noreferrer">Rejoindre le groupe WhatsApp <span aria-hidden="true">↗</span></a></div></div></div></section>
 
-  <section class="quality wrap" aria-labelledby="qualite-title">
-    <div class="quality-logo"><img src="/images/brand/logo-mc-consulting-30-2024-b-cfiYeahTYFRfjXjk.png" alt="MC Consulting" width="88" height="88" loading="lazy"></div>
-    <div>
-      <p class="eyebrow">MC Consulting</p>
-      <h2 id="qualite-title">Organisme de formation partenaire certifié Qualiopi</h2>
-      <p>MC Consulting porte les conventions de formation et le cadre qualité associé. Une prise en charge OPCO est possible selon les conditions du financeur et les fonds disponibles.</p>
-    </div>
-    <div class="quality-cert">
-      <img src="/images/brand/logoqualiopi-300dpi-avec-marianne-C7baajo32JwE586o.png" alt="Qualiopi — processus certifié" width="164" height="68" loading="lazy">
-      <p>La certification qualité a été délivrée au titre de la catégorie d’action suivante : Actions de formation</p>
-      <a class="text-link" href="/documents/certificat-qualiopi-mc-consulting.pdf" target="_blank" rel="noopener">Voir le certificat</a>
-    </div>
-  </section>
-
-  <section class="close" aria-labelledby="inscription-title">
-    <p class="eyebrow">Whotrain</p>
-    <h2 id="inscription-title">Prêt à changer de modèle&nbsp;?</h2>
-    <p>Rejoignez les entreprises et formateurs qui choisissent la transparence.</p>
-    <div class="actions">
-      <a class="btn btn-rose" href="https://app.whotrain.com/register" target="_blank" rel="noopener">Commencer maintenant</a>
-      <a class="btn btn-line" href="https://calendar.app.google/AuvwUtDRiF8wqCEf8" target="_blank" rel="noopener">Réserver une démo</a>
-    </div>
-  </section>
+<section class="close wrap" aria-labelledby="inscription-title"><p class="eyebrow">À VOUS DE JOUER</p><h2 id="inscription-title">Un projet de formation ?<br><span class="gradient">Commencez par votre besoin ou votre expertise.</span></h2><p class="lead">Trouvez un intervenant pour votre équipe ou présentez vos formations aux entreprises.</p><div class="actions"><a class="btn btn-rose" href="/trouver-une-formation">Décrivez votre besoin</a><a class="btn btn-orange" href="https://app.whotrain.com/register">Créer mon profil formateur</a></div></section>
 
   <section class="wt-site-faq" id="questions-frequentes" aria-labelledby="faq-title" itemscope itemtype="https://schema.org/FAQPage">
     <div class="faq-header"><h2 id="faq-title">Questions fréquentes</h2></div>
