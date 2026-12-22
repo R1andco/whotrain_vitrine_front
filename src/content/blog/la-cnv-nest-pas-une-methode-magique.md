@@ -1,7 +1,7 @@
 ---
 title: "La CNV n’est pas une méthode magique."
 description: "La Communication Non Violente (CNV) est devenue un passage presque obligé des catalogues de formation soft skills. Elle promet de transformer les échanges…"
-date: 2026-12-21
+date: 2026-12-21T13:00:00+01:00
 author: "Erwan Le Verger"
 category: "Killing Me Soft Skills"
 summary: "La Communication Non Violente (CNV) est devenue un passage presque obligé des catalogues de formation soft skills. Elle promet de transformer les échanges tendus en dialogues constructifs, de réduire les conflits et d’améliorer le climat relationnel."

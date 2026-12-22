@@ -1,7 +1,7 @@
 ---
 title: "Quand l’émotion se prend pour de l’intelligence"
 description: "Il faut commencer par interroger les mots. Que met-on derrière « intelligence émotionnelle » ? Que mesure vraiment un « quotient émotionnel » ? Le QI est un construit mesurable…"
-date: 2026-12-21
+date: 2026-12-21T05:00:00+01:00
 author: "Erwan Le Verger"
 category: "Killing Me Soft Skills"
 summary: "Il faut commencer par interroger les mots. Que met-on derrière « intelligence émotionnelle » ? Que mesure vraiment un « quotient émotionnel » ? Le QI est un construit mesurable, imparfait, mais établi. Le QE est une marque."

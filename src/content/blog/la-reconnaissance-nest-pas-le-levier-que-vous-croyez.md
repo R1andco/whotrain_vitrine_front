@@ -1,7 +1,7 @@
 ---
 title: "La reconnaissance n’est pas le levier que vous croyez."
 description: "En formation management, le conseil revient souvent : « Donnez des signes de reconnaissance. » Comme si nous avions tous une jauge à remplir et qu’un manager…"
-date: 2026-12-21
+date: 2026-12-21T12:00:00+01:00
 author: "Erwan Le Verger"
 category: "Killing Me Soft Skills"
 summary: "En formation management, le conseil revient souvent : « Donnez des signes de reconnaissance. » Comme si nous avions tous une jauge à remplir et qu’un manager attentif pouvait régler le problème à coups de félicitations."

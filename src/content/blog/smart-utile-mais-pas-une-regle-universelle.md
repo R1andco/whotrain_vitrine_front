@@ -1,7 +1,7 @@
 ---
 title: "SMART. Utile, mais pas une règle universelle."
 description: "Le modèle est partout en formation management. Spécifique, Mesurable, Atteignable, Réaliste, Temporel. On l’enseigne comme la façon correcte de formuler un…"
-date: 2026-12-21
+date: 2026-12-21T11:00:00+01:00
 author: "Erwan Le Verger"
 category: "Killing Me Soft Skills"
 summary: "Le modèle est partout en formation management. Spécifique, Mesurable, Atteignable, Réaliste, Temporel."

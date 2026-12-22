@@ -1,7 +1,7 @@
 ---
 title: "La résilience n’est pas le nom de ce qui est normal."
 description: "Le mot est partout. On parle de résilience pour un passage de 3 à 2 jours de télétravail, pour le départ d’un collègue, pour un client qui engueule, pour un…"
-date: 2026-12-21
+date: 2026-12-21T15:00:00+01:00
 author: "Erwan Le Verger"
 category: "Killing Me Soft Skills"
 summary: "Le mot est partout. On parle de résilience pour un passage de 3 à 2 jours de télétravail, pour le départ d’un collègue, pour un client qui engueule, pour un fournisseur qui plante, pour une équipe qui s’engueule."

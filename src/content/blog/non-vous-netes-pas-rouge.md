@@ -1,7 +1,7 @@
 ---
 title: "Non, vous n’êtes pas rouge"
 description: "Si vous avez déjà participé à une formation utilisant le DISC, ces phrases vous sont probablement familières."
-date: 2026-12-21
+date: 2026-12-21T06:00:00+01:00
 author: "Erwan Le Verger"
 category: "Killing Me Soft Skills"
 summary: "Si vous avez déjà participé à une formation utilisant le DISC, ces phrases vous sont probablement familières."

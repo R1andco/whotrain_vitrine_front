@@ -1,7 +1,7 @@
 ---
 title: "Les générations X, Y, Z ne travaillent pas pareil."
 description: "Cette affirmation est partout. En formation, en conférence, en RH, dans les livres de management. On vend « Manager la génération Z », « Intégrer et fidéliser…"
-date: 2026-12-21
+date: 2026-12-21T09:00:00+01:00
 author: "Erwan Le Verger"
 category: "Killing Me Soft Skills"
 summary: "Cette affirmation est partout. En formation, en conférence, en RH, dans les livres de management."

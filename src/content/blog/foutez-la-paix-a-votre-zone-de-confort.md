@@ -1,7 +1,7 @@
 ---
 title: "Foutez la paix à votre zone de confort"
 description: "« Sortez de votre zone de confort. » L’injonction circule depuis des années dans les salles de formation, les coachings, les séminaires d’entreprise et les…"
-date: 2026-12-21
+date: 2026-12-21T07:00:00+01:00
 author: "Erwan Le Verger"
 category: "Killing Me Soft Skills"
 summary: "« Sortez de votre zone de confort. » L’injonction circule depuis des années dans les salles de formation, les coachings, les séminaires d’entreprise et les posts LinkedIn."

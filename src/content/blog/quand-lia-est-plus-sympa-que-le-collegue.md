@@ -1,7 +1,7 @@
 ---
 title: "Quand l’IA est plus sympa que le collègue."
 description: "Dans bien des échanges textuels (emails, messages internes, réponses clients, échanges de service), l’IA est souvent plus constante, plus patiente et moins…"
-date: 2026-12-21
+date: 2026-12-21T16:00:00+01:00
 author: "Erwan Le Verger"
 category: "Killing Me Soft Skills"
 summary: "Dans bien des échanges textuels (emails, messages internes, réponses clients, échanges de service), l’IA est souvent plus constante, plus patiente et moins chargée d’ego que certains collègues. Elle ne se fatigue pas, ne prend pas les choses personnellement, et produit un langage fréquemment noté plus empathique que…"

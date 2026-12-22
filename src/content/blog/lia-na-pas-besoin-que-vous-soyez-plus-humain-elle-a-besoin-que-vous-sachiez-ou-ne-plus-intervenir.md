@@ -1,7 +1,7 @@
 ---
 title: "L’IA n’a pas besoin que vous soyez plus humain. Elle a besoin que vous sachiez où ne plus intervenir."
 description: "Depuis que les outils d’IA générative se sont démocratisés, un récit s’est imposé dans les formations, les réseaux et les rapports : face à l’IA, développez…"
-date: 2026-12-21
+date: 2026-12-21T14:00:00+01:00
 author: "Erwan Le Verger"
 category: "Killing Me Soft Skills"
 summary: "Depuis que les outils d’IA générative se sont démocratisés, un récit s’est imposé dans les formations, les réseaux et les rapports : face à l’IA, développez vos human skills. Empathie, écoute active, intelligence émotionnelle, capacité relationnelle."

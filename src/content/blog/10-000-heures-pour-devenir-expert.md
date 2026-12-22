@@ -1,7 +1,7 @@
 ---
 title: "10 000 heures pour devenir expert."
 description: "Le chiffre circule encore. En leadership, en coaching, en développement personnel, dans les formations « excellence » ou encore dans les podcasts dédiés à la…"
-date: 2026-12-21
+date: 2026-12-21T10:00:00+01:00
 author: "Erwan Le Verger"
 category: "Killing Me Soft Skills"
 summary: "Le chiffre circule encore. En leadership, en coaching, en développement personnel, dans les formations « excellence » ou encore dans les podcasts dédiés à la performance."
